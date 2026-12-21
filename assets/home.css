@@ -104,3 +104,17 @@ footer.site a{color:#F3D3C2}
 .ln{opacity:0;transform:translateY(-24px) scale(.95);transition:opacity .5s,transform .5s cubic-bezier(.2,.8,.2,1)}
 .ln.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.ln{opacity:1;transform:none}}
+
+/* הרשמה בתוך כרטיס "בקרוב" */
+.card-su{display:flex;flex-direction:column;gap:10px;margin-top:2px;padding-top:14px;border-top:1px dashed rgba(20,20,19,.15)}
+.card-su>b{font-size:15px}
+.card-su .su{max-width:none;margin:0;gap:6px}
+.card-su .su-row{gap:8px}
+.card-su .su input[type=email]{flex:1 1 170px;min-height:48px;font-size:16px;padding:0 18px}
+.card-su .su button{min-height:48px;padding:0 20px;font-size:15px}
+.card-su .su-msg{min-height:0;font-size:14px}
+.card-su .su-note{font-size:13px}
+.card-su .su-done{font-size:15px;padding:14px 16px;border-radius:16px}
+.card .body .card-su p.su-note,.card .body .card-su p.su-msg{margin:0;flex:none;font-size:13px;line-height:1.5}
+.card .body .card-su p.su-msg{font-size:14px}
+.card-su .su input[type=email]{flex-basis:140px}

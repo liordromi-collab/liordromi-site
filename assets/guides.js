@@ -4,6 +4,7 @@
 
   level   באיזה שלב בדרך המדריך מופיע: 1, 2 או 3 (השלבים מוגדרים ב-LEVELS למטה)
   status  "free" = חינם, "soon" = בקרוב (בלי קישור ובלי מחיר), "paid" = בתשלום (לעתיד)
+  signup  לכרטיס "בקרוב": כתובת טופס Brevo, מציג הרשמה לרגע שזה נפתח
   link    התיקייה של העמוד באתר, למשל "budget/". ריק = עוד אין עמוד.
   preview איך נראה המדריך בכרטיס: doc, phone, app, files, auto (מוגדרים ב-PREVIEWS למטה)
   meta    שורה קטנה מתחת לכותרת, למשל "10 דקות קריאה"
@@ -29,6 +30,7 @@ const GUIDES = [
   },
   {
     level: 2, status: 'soon', link: '', preview: 'files',
+    signup: 'https://1e0ae76a.sibforms.com/serve/MUIFAKopt5a921piFk9ExyFyRnunCmRNQNYuLywtQJhO0-JpIwWMu5Y7i89i0t4KA_hpElu9vm3YeVfZgt_xJ6zYZVGtqCA5YeAkyw5Q_b9eMJjjZMed8h8h8lg_mhkIWCYoqEufRCq1IZuoo9njAK3gXNWXE7KboL7DQJZZOAfB6mT0ZL4TAo7gqzJ7TskLcssPker_tBxlChOyNw==',
     title: 'Claude שעובד בשביל העסק שלך',
     meta: 'מדריך מלא',
     text: 'מלמדות את Claude פעם אחת מי את, מי הקהל שלך ואיך את מדברת. ומאז כל פוסט יוצא כמוך.',
@@ -41,6 +43,7 @@ const GUIDES = [
   },
   {
     level: 3, status: 'soon', link: '', preview: 'auto',
+    signup: 'https://1e0ae76a.sibforms.com/serve/MUIFANhBsd3t0hoPfkCM1MWYnayOjGM3JPrJkNM79SO62_3O1kUF-Izoc8lUYrpqMazO1JFLd-V55gFEe1D1bCeWW0CioFXLrXbO8ChR3x_SzJp8gVPZGxk60M1vEuB0diiLC6k1gg9ivsqDJAiWogN74mGcJFfC_hEHRiFqZMfqt3jpybGL-m9YFlAah57myYXrwAD-B0QR28vlKQ==',
     title: 'אוטומציות בלי Manychat',
     meta: 'מדריך מלא · למי שכבר מכירה את Claude Code',
     text: 'בונות עם Claude מערכת משלך שעונה לתגובות ולהודעות באינסטגרם, בלי מנוי חודשי ל־Manychat.',
@@ -64,7 +67,9 @@ function guideCard(g) {
   const go = open ? (g.link.startsWith('free/') ? 'לקריאה בחינם' : 'לדף המדריך') : g.status === 'soon' ? 'בקרוב באתר' : 'הדף עולה בקרוב';
   const inner = `<div class="pic">${PREVIEWS[g.preview] || ''}${tag}</div>
     <div class="body"><h3>${g.title}</h3><p class="meta">${g.meta || ''}</p><p>${g.text}</p>
-    <span class="go">${go}</span></div>`;
+    ${g.status === 'soon' && g.signup
+      ? `<div class="card-su"><b>רוצה לדעת ברגע שזה נפתח?</b><div data-signup data-action="${g.signup}" data-button="עדכנו אותי" data-done="נרשמת! אשלח לך מייל ברגע שזה נפתח."></div></div>`
+      : `<span class="go">${go}</span>`}</div>`;
   return open
     ? `<a class="card reveal" href="${g.link}">${inner}</a>`
     : `<div class="card ${g.status === 'soon' ? 'soon' : 'wait'} reveal">${inner}</div>`;
