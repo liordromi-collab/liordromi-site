@@ -36,12 +36,27 @@
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em.value.trim())) { msg.className = 'su-msg err'; msg.textContent = 'נראה שחסר משהו בכתובת המייל. אפשר לבדוק שוב?'; em.focus(); return; }
       btn.disabled = true; btn.textContent = 'שולחת…';
       const data = new FormData(f); data.set('EMAIL', em.value.trim()); data.append('locale', 'he'); data.append('html_type', 'simple');
-      try {
-        await fetch(ACTION + '?isAjax=1', { method: 'POST', body: data, mode: 'no-cors' });
-        box.innerHTML = `<div class="su-done" role="status"><i>✓</i>נרשמת! אשלח לך מייל כשיש משהו חדש.</div>`;
-      } catch (err) {
+      const done = () => { box.innerHTML = `<div class="su-done" role="status"><i>✓</i>נרשמת! אשלח לך מייל כשיש משהו חדש.</div>`; };
+      const fail = () => {
         btn.disabled = false; btn.textContent = box.dataset.button || 'עדכנו אותי';
         msg.className = 'su-msg err'; msg.textContent = 'משהו לא עבד בשליחה. אפשר לנסות שוב בעוד רגע.';
+      };
+      try {
+        await fetch(ACTION + '?isAjax=1', { method: 'POST', body: data, mode: 'no-cors' });
+        done();
+      } catch (err) {
+        /* דרך שנייה: שליחה רגילה של טופס לתוך מסגרת נסתרת */
+        try {
+          const name = 'su-frame-' + n + '-' + Date.now();
+          const fr = document.createElement('iframe'); fr.name = name; fr.hidden = true; fr.setAttribute('aria-hidden', 'true');
+          const pf = document.createElement('form'); pf.method = 'POST'; pf.action = ACTION; pf.target = name; pf.hidden = true;
+          for (const [k, v] of data.entries()) { const i = document.createElement('input'); i.type = 'hidden'; i.name = k; i.value = v; pf.append(i); }
+          let settled = false;
+          const t = setTimeout(() => { if (!settled) { settled = true; fail(); } }, 8000);
+          fr.addEventListener('load', () => { if (!settled) { settled = true; clearTimeout(t); done(); } });
+          document.body.append(fr, pf);
+          pf.submit();
+        } catch (e2) { fail(); }
       }
     });
   });
