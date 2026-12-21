@@ -1,0 +1,94 @@
+/* השפה של דפי הנחיתה של ליאור (מתוך דף המאניצ'אט). */
+
+@font-face{font-family:"Dana Yad";src:url("fonts/DanaYad.otf") format("opentype");font-weight:400;font-style:normal;font-display:swap}
+@property --ang{syntax:'<angle>';initial-value:0deg;inherits:false}
+body{margin:0}
+a{color:inherit}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;direction:ltr;unicode-bidi:isolate}
+.hand{font-family:"Dana Yad","IBM Plex Sans Hebrew",cursive;font-weight:400}
+.deep{position:relative;overflow:hidden;background:linear-gradient(170deg,#CF6A47,#D97757 50%,#C95F3B);color:#141413}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none;animation:drift 16s ease-in-out infinite alternate}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(60px,-40px) scale(1.15)}100%{transform:translate(-50px,30px) scale(.95)}}
+.dots-bg{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(20,20,19,.09) 1.2px,transparent 1.3px);background-size:22px 22px;-webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 30%,transparent 75%);mask-image:radial-gradient(ellipse at 50% 30%,#000 30%,transparent 75%)}
+.shine{display:inline-block;padding:0 .06em;background:linear-gradient(105deg,#141413 0%,#141413 38%,#FFFFFF 47%,#FFE9DC 50%,#FFFFFF 53%,#141413 62%,#141413 100%);background-size:300% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:gshine 3.6s cubic-bezier(.45,0,.25,1) infinite}
+@keyframes gshine{0%{background-position:100% 0}55%,100%{background-position:0% 0}}
+.mark-red{background:linear-gradient(transparent 62%,rgba(200,55,45,.35) 62%)}
+.mark-green{background:linear-gradient(transparent 62%,rgba(36,128,78,.3) 62%)}
+.mark-peach{background:linear-gradient(transparent 62%,rgba(217,119,87,.45) 62%)}
+.ring{padding:3px;border-radius:999px;background:conic-gradient(from var(--ang),#B5533A,#FFE3D3,#D97757,#141413,#B5533A);animation:spinang 6s linear infinite}
+.ring>*{display:block;border-radius:999px;border:3px solid #FFFFFF;overflow:hidden}
+.cta{position:relative;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:62px;padding:0 34px;border-radius:999px;background:#FAF9F5;color:#141413;text-decoration:none;font-weight:700;font-size:19px;animation:pglow 2.8s ease-in-out infinite;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.cta-t{position:relative;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:60px;padding:0 32px;border-radius:999px;background:#B5533A;color:#FFFFFF;text-decoration:none;font-weight:700;font-size:18px;box-shadow:0 14px 30px rgba(181,83,58,.35);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.cta::after,.cta-t::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(130%);animation:sweep 3.4s ease-in-out infinite}
+.cta:hover,.cta-t:hover{transform:translateY(-3px) scale(1.02)}
+@keyframes sweep{0%,40%{transform:translateX(130%)}80%,100%{transform:translateX(-130%)}}
+@keyframes pglow{0%,100%{box-shadow:0 20px 50px rgba(110,40,23,.3),0 0 0 0 rgba(255,240,230,0)}50%{box-shadow:0 20px 50px rgba(110,40,23,.3),0 0 46px 8px rgba(255,240,230,.7)}}
+@keyframes wrise{from{transform:translateY(110%) rotate(1.2deg)}to{transform:none}}
+.wr{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.1em}
+.wr>span{display:inline-block;animation:wrise 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes cin{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+.in{animation:cin 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes popin{0%{opacity:0;transform:scale(.6) translateY(12px)}10%,80%{opacity:1;transform:none}92%,100%{opacity:0;transform:translateY(-14px) scale(.95)}}
+.pop{opacity:0;animation:popin 7.5s cubic-bezier(.2,.8,.2,1) infinite}
+@keyframes cmloop{0%,4%{opacity:0;transform:translateY(14px)}10%,86%{opacity:1;transform:none}94%,100%{opacity:0;transform:translateY(-6px)}}
+.cml{opacity:0;animation:cmloop 10s cubic-bezier(.2,.8,.2,1) infinite}
+@keyframes heart{0%,100%{transform:scale(1)}12%{transform:scale(1.3)}24%{transform:scale(1)}}
+.heart{animation:heart 2.4s ease-in-out infinite;transform-origin:center}
+@keyframes shake{0%,82%,100%{transform:none}84%{transform:translateX(-5px) rotate(-1deg)}86%{transform:translateX(5px) rotate(1deg)}88%{transform:translateX(-4px)}90%{transform:translateX(4px)}92%{transform:none}}
+.shake{animation:shake 3.8s ease-in-out infinite}
+@keyframes tick{to{transform:translateX(50%)}}
+.ticker{display:flex;width:max-content;animation:tick 40s linear infinite}
+@keyframes fall{0%{transform:translateY(-60px) rotate(0);opacity:1}100%{transform:translateY(1100px) rotate(720deg);opacity:0}}
+.conf{position:absolute;top:0;width:10px;height:16px;border-radius:2px;animation:fall 5s linear infinite}
+@keyframes spinr{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.rays{position:absolute;left:50%;top:42%;width:1700px;height:1700px;transform:translate(-50%,-50%);background:repeating-conic-gradient(from 0deg,rgba(255,240,230,.22) 0 6deg,transparent 6deg 18deg);-webkit-mask-image:radial-gradient(circle,#000 0,transparent 60%);mask-image:radial-gradient(circle,#000 0,transparent 60%);animation:spinr 60s linear infinite;pointer-events:none}
+@keyframes spinang{to{--ang:360deg}}
+.ringborder{padding:3px;border-radius:30px;background:conic-gradient(from var(--ang),#D97757,#FFF1E8,#24804E,#FFF1E8,#D97757);animation:spinang 5s linear infinite;box-shadow:0 50px 120px rgba(80,25,10,.4)}
+@keyframes blink{0%,50%{opacity:1}51%,100%{opacity:0}}
+.caret{display:inline-block;width:2px;height:1.1em;background:currentColor;vertical-align:-3px;margin-right:2px;animation:blink .9s infinite}
+.seg{flex:1;height:3px;border-radius:3px;background:rgba(20,20,19,.18);overflow:hidden}
+.seg i{display:block;height:100%;width:0;background:#141413}
+.seg.done i{width:100%}
+.seg.on i{animation:segfill 4.5s linear both}
+@keyframes segfill{from{width:0}to{width:100%}}
+.sto{position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;gap:16px;padding:70px 30px 40px;box-sizing:border-box}
+.sto.on{display:flex;animation:stin .45s cubic-bezier(.2,.8,.2,1) both}
+@keyframes stin{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+.mode{border:0;font-family:inherit;cursor:pointer;min-height:46px;padding:0 20px;border-radius:999px;font-size:16px;font-weight:700;transition:background .3s,color .3s,box-shadow .3s}
+.mode.bad{background:transparent;color:#5E5D59}.mode.bad.on{background:#C8372D;color:#FFFFFF;box-shadow:0 8px 20px rgba(200,55,45,.35)}
+.mode.good{background:transparent;color:#5E5D59}.mode.good.on{background:#24804E;color:#FFFFFF;box-shadow:0 8px 20px rgba(36,128,78,.35)}
+.biz{border:1.5px solid #E0DDD2;background:#FAF9F5;font-family:inherit;cursor:pointer;min-height:44px;padding:0 14px;border-radius:12px;font-size:15px;font-weight:700;color:#141413;transition:all .25s}
+.biz:hover{border-color:#D97757}
+.biz.on{background:#F3D3C2;border-color:#D97757}
+.msg{opacity:0;transform:translateY(10px) scale(.97);transition:opacity .45s ease,transform .45s cubic-bezier(.2,.8,.2,1)}
+.msg.on{opacity:1;transform:none}
+.lg{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.5;opacity:.25;transition:opacity .4s}
+.lg.on{opacity:1}
+.pane{display:none}.pane.on{display:flex}
+details.faq summary{list-style:none;cursor:pointer}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq[open] .plus{transform:rotate(45deg)}
+.plus{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.prog{position:fixed;top:0;right:0;left:0;height:4px;background:linear-gradient(90deg,#24804E,#D97757);transform-origin:right;transform:scaleX(0);z-index:50}
+@supports (animation-timeline: view()){
+.rv{animation:cin linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+.lit{animation:lit linear both;animation-timeline:view()}
+.nt{animation:ntin linear both;animation-timeline:view()}
+.draw{stroke-dasharray:460;stroke-dashoffset:460;animation:drawp linear both;animation-timeline:view();animation-range:entry 0% cover 35%}
+.prog{animation:progx linear both;animation-timeline:scroll(root)}
+.tilt{animation:tilt linear both;animation-timeline:view();animation-range:entry 0% entry 80%}
+.rcpt{animation:rcpt linear both;animation-timeline:view();animation-range:entry 0% entry 90%}
+}
+@keyframes ntin{from{opacity:0;transform:translateY(-30px) scale(.94)}to{opacity:1;transform:none}}
+@keyframes rcpt{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes lit{from{color:rgba(20,20,19,.22)}to{color:#141413}}
+@keyframes drawp{to{stroke-dashoffset:0}}
+@keyframes progx{to{transform:scaleX(1)}}
+@keyframes tilt{from{opacity:0;transform:perspective(1100px) rotateX(24deg) translateY(70px) scale(.94)}to{opacity:1;transform:none}}
+@keyframes popm{0%{opacity:0;transform:translateY(-10px) scale(.9)}4%,28%{opacity:1;transform:none}33%,100%{opacity:0;transform:translateY(-8px)}}
+@media (max-width: 900px){.hidesm{display:none !important}.hp{padding-top:74px !important}.pop{top:12px !important;left:0 !important;right:0 !important;margin:0 auto;width:max-content;max-width:88%;font-size:13px !important;animation-name:popm !important}}
+@media (prefers-reduced-motion: reduce){*{animation:none !important}.pop,.cml{opacity:1}.draw{stroke-dashoffset:0}}
+
+/* בטלפון: שום דבר לא יגרום לעמוד לזוז הצידה */
+html{overflow-x:hidden}
+@supports (overflow:clip){html,body{overflow-x:clip}}

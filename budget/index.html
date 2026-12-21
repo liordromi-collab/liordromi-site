@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>התקציב של הבית · ליאור דרומי</title>
+<link rel="icon" href="../assets/img/budget-icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/lp.css">
+<style>
+/* העמוד בנוי בשפה של דפי המאניצ'אט והמדריך: lp.css. כאן רק מה שמיוחד לאפליקציית התקציב. */
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{background:#FAF9F5;color:#141413;font-family:"IBM Plex Sans Hebrew",system-ui,sans-serif;overflow-x:clip}
+button,select{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid #B5533A;outline-offset:2px}
+.w{max-width:1240px;margin:0 auto}
+.num{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;white-space:nowrap}
+.small{font-size:14px;line-height:22px;color:#5E5D59}
+.h2{margin:0;text-align:center;font-size:clamp(34px,4.4vw,58px);line-height:1.15;font-weight:700}
+.sub{margin:0 auto;max-width:640px;text-align:center;font-size:19px;line-height:1.7;color:#5E5D59}
+.chip{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;background:rgba(250,249,245,.3);border:1px solid rgba(20,20,19,.18);padding:8px 16px;border-radius:999px;font-size:15px;font-weight:500}
+.chip i{width:8px;height:8px;border-radius:99px;background:#24804E;box-shadow:0 0 0 4px rgba(36,128,78,.2)}
+.kick{display:inline-block;font-size:15px;font-weight:700;letter-spacing:.02em;color:#B5533A;background:#F3D3C2;padding:6px 14px;border-radius:999px}
+/* האפליקציה */
+.app{background:#FFFFFF;border-radius:28px;overflow:hidden;box-shadow:0 50px 110px rgba(80,25,10,.45);width:100%;max-width:560px}
+.app-top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 18px 6px;flex-wrap:wrap}
+.app-top b{font-size:17px;display:flex;align-items:center;gap:10px}
+.app-top b img{width:32px;height:32px}
+.app-top small{display:block;color:#5E5D59;font-size:13px;line-height:18px}
+.pill{background:#D97757;padding:7px 14px;font-weight:700;font-size:14px;white-space:nowrap;border-radius:999px}
+.mon{display:flex;align-items:center;justify-content:center;gap:10px;padding:4px 16px}
+.mon button{width:44px;height:44px;border-radius:999px;border:1px solid #E8E6DC;background:#FAF9F5;display:grid;place-items:center}
+.mon button:disabled{opacity:.35;cursor:default}
+.mon button svg{width:18px;height:18px}
+.mon strong{min-width:120px;text-align:center}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:10px 16px}
+.kpi{background:#FAF9F5;padding:10px 12px;border-radius:16px}
+.kpi span{display:block;font-size:13px;line-height:18px;color:#5E5D59}
+.kpi b{font-size:clamp(14px,3.6vw,21px)}
+.kpi.main{background:#EEF7F1;box-shadow:inset 0 0 0 2px #24804E}
+.kpi.main b{color:#1B5E3A}
+@media(max-width:600px){.kpi{padding:8px 6px}.kpis{gap:6px;padding-inline:10px}}
+.tabs{display:flex;gap:4px;padding:6px 16px 0;border-bottom:1px solid #E8E6DC;overflow-x:auto}
+.tabs button{border:0;background:none;color:#5E5D59;padding:10px 12px;min-height:44px;font-weight:700;border-bottom:3px solid transparent;white-space:nowrap}
+.tabs button[aria-selected=true]{color:#141413;border-color:#D97757}
+.pane{padding:12px 16px 18px;min-height:240px}
+.row{display:grid;grid-template-columns:minmax(0,8em) minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 0;font-size:15px}
+.bar{height:12px;background:#E8E6DC;position:relative;overflow:hidden;border-radius:99px}
+.bar i{position:absolute;inset-block:0;inset-inline-start:0;background:#24804E;border-radius:99px}
+.bar i.over{background:#C8372D}
+.st{font-size:13px;font-weight:700;white-space:nowrap;color:#1B5E3A}
+.st.over{color:#C8372D}.st.two{color:#5E5D59;font-weight:500}
+.chart{display:flex;align-items:flex-end;gap:12px;height:150px;padding-top:24px;position:relative}
+.chart div{flex:1;background:#F3D3C2;position:relative;border-radius:10px 10px 0 0}
+.chart div.now{background:#D97757}
+.chart div span{position:absolute;bottom:-24px;inset-inline:0;text-align:center;font-size:13px;color:#5E5D59}
+.chart div em{position:absolute;top:-22px;inset-inline:0;text-align:center;font-size:13px;font-style:normal;font-weight:500}
+.chart .tl{position:absolute;inset-inline:0;border-top:2px dashed #141413;z-index:1}
+.catsel{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.catsel button{border:1.5px solid #E0DDD2;background:#FAF9F5;border-radius:12px;padding:6px 12px;min-height:40px;font-size:14px;font-weight:700}
+.catsel button[aria-pressed=true]{background:#F3D3C2;border-color:#D97757}
+.rev{display:grid;gap:8px}
+.rev div{display:flex;justify-content:space-between;gap:10px;align-items:center;background:#FAF9F5;padding:8px 12px;flex-wrap:wrap;border-radius:14px}
+.rev select{font-size:16px;min-height:40px;border-radius:10px;border:1px solid #E8E6DC;background:#FFFFFF;padding:4px 8px}
+.popn{position:absolute;background:#FAF9F5;border-radius:16px;padding:10px 14px;box-shadow:0 18px 40px rgba(80,25,10,.3);display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;z-index:2}
+.popc{top:-6px;left:0;right:0;margin:0 auto;width:max-content;max-width:90%;animation-name:popm !important}
+.popn .ic{width:28px;height:28px;border-radius:99px;display:grid;place-items:center;font-size:13px;flex:none}
+/* צעדים */
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+@media(max-width:820px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.steps button{background:#FFFFFF;border:1.5px solid #E0DDD2;border-radius:18px;padding:14px 16px;text-align:start;color:#5E5D59;min-height:44px;transition:all .25s}
+.steps button b{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;color:#B5533A;margin-bottom:4px}
+.steps button span{font-weight:700;font-size:16px}
+.steps button[aria-selected=true]{background:#F3D3C2;border-color:#D97757;color:#141413;box-shadow:0 14px 30px rgba(181,83,58,.18)}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;background:#FFFFFF;border-radius:30px;padding:clamp(22px,4vw,44px);box-shadow:0 30px 70px rgba(80,25,10,.12);font-size:17px;line-height:1.7}
+@media(max-width:760px){.stage{grid-template-columns:minmax(0,1fr)}}
+.stage h3{font-size:26px;margin:0 0 12px}
+.stage ol{padding-inline-start:22px;margin:0 0 12px}
+.stage li{margin-bottom:8px}
+.stage p{margin:0 0 12px}
+.ill{background:#FAF9F5;border-radius:22px;padding:24px;display:grid;place-items:center;min-height:240px}
+.ill svg{width:100%;max-width:420px;height:auto;direction:ltr;unicode-bidi:isolate}
+.tip{background:#F3D3C2;padding:12px 16px;margin-top:8px;border-radius:14px}
+/* שיחה */
+.chat{background:#FFFFFF;border-radius:26px;display:flex;flex-direction:column;height:540px;overflow:hidden;box-shadow:0 40px 90px rgba(80,25,10,.35)}
+.chat-head{display:flex;align-items:center;gap:8px;padding:14px 18px;border-bottom:1px solid #E8E6DC;font-weight:700}
+.chat-head i{width:10px;height:10px;border-radius:999px;background:#D97757;display:inline-block}
+.chat-head small{margin-inline-start:auto;color:#5E5D59;font-weight:400;font-size:13px}
+.msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;font-size:16px;line-height:1.6}
+.m{max-width:86%;padding:10px 14px;white-space:pre-line;border-radius:18px}
+.m.c{background:#FAF9F5;align-self:flex-start}
+.m.u{background:#F3D3C2;align-self:flex-end;font-weight:500}
+.opts{display:flex;gap:8px;flex-wrap:wrap;padding:12px 16px;border-top:1px solid #E8E6DC}
+.opts button{border:1.5px solid #E0DDD2;background:#FAF9F5;padding:8px 14px;min-height:44px;font-weight:700;border-radius:999px;font-size:15px}
+.opts button:hover{border-color:#D97757;background:#F3D3C2}
+.typing{align-self:flex-start;color:#5E5D59;font-size:14px}
+.btn-l{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;border:1.5px solid rgba(20,20,19,.35);background:rgba(250,249,245,.18);font-weight:700;font-size:15px;text-decoration:none;color:#141413}
+/* מה עושה */
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:860px){.feat{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.feat{grid-template-columns:minmax(0,1fr)}}
+.feat>div{background:#FFFFFF;border-radius:24px;padding:26px;box-shadow:0 20px 50px rgba(80,25,10,.08)}
+.feat h3{font-size:19px;margin:14px 0 6px}
+.feat p{color:#5E5D59;margin:0;font-size:16px;line-height:1.6}
+.feat svg{width:48px;height:48px;border-radius:14px}
+/* מוכנים */
+.checks{display:grid;gap:10px}
+.checks label{display:flex;gap:12px;align-items:flex-start;background:#FAF9F5;padding:14px 18px;cursor:pointer;min-height:44px;border-radius:18px;box-shadow:0 14px 30px rgba(80,25,10,.18);text-align:start}
+.checks input{width:22px;height:22px;accent-color:#24804E;flex:none;margin-top:2px}
+.checks small{display:block;color:#5E5D59;font-size:14px;line-height:22px}
+#ready-msg{font-weight:700;min-height:26px;margin:0}
+#dl[aria-disabled=true]{opacity:.8;cursor:default;animation:none}
+/* שאלות */
+details.faq{background:#FFFFFF;border-radius:20px;padding:0 24px;box-shadow:0 10px 30px rgba(80,25,10,.06)}
+details.faq summary{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;font-weight:700;font-size:19px;min-height:44px}
+details.faq p{margin:0 0 20px;color:#5E5D59;font-size:17px;line-height:1.7}
+.plus{flex:none;width:34px;height:34px;border-radius:99px;background:#F3D3C2;display:grid;place-items:center;font-size:22px;font-weight:700}
+@media (max-width:900px){.hp{padding-top:74px !important}}
+.ln{opacity:0;transform:translateY(-24px) scale(.95);transition:opacity .5s,transform .5s cubic-bezier(.2,.8,.2,1)}.ln.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<div class="prog" aria-hidden="true"></div>
+
+<!-- פתיחה -->
+<section class="deep" id="top">
+<span class="blob" aria-hidden="true" style="width:520px;height:520px;top:-160px;right:-120px;background:#FFE3D3;opacity:.55"></span>
+<span class="blob" aria-hidden="true" style="width:460px;height:460px;bottom:-200px;left:10%;background:#B5533A;opacity:.5;animation-delay:-6s"></span>
+<div class="dots-bg" aria-hidden="true"></div>
+<header class="w" style="position:relative;padding:22px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px">
+<a href="../" aria-label="ליאור דרומי, לאתר" style="display:flex;align-items:center;gap:12px;text-decoration:none"><span class="ring" style="width:40px;height:40px;box-sizing:border-box"><img src="../assets/lp/lior-b.jpg" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center 20%;box-sizing:border-box"></span><span style="display:flex;flex-direction:column;line-height:1.2"><span style="font-size:19px;font-weight:700">ליאור דרומי</span><span class="mono" style="font-size:12px;color:rgba(20,20,19,.75)">@lior.dromi</span></span></a>
+<a class="btn-l" href="#ready" style="white-space:nowrap">להורדה חינם</a>
+</header>
+<div class="w" style="position:relative;padding:24px 24px 50px;display:flex;flex-wrap:wrap;gap:40px;align-items:center">
+<div style="flex:1 1 480px;min-width:0;display:flex;flex-direction:column;gap:24px">
+<span class="chip in"><i></i>ערכת התחלה חינמית · אפליקציית תקציב לבית</span>
+<h1 style="margin:0;font-size:clamp(40px,6.4vw,88px);line-height:1.05;font-weight:700;letter-spacing:-.01em"><span class="wr"><span><span class="shine">לאן הלך</span></span></span><br><span class="wr"><span style="animation-delay:.15s"><span class="shine">הכסף החודש?</span></span></span></h1>
+<p class="in" style="margin:0;max-width:560px;font-size:20px;line-height:1.7;color:rgba(20,20,19,.85);animation-delay:.4s">אפליקציה בעברית שקוראת את הקבצים מהבנק ומחברות האשראי, ממיינת כל הוצאה לקטגוריה ומראה כמה נשאר לחיסכון. Claude שואל כמה שאלות על הבית ומתאים אותה אליכם. בלי לתכנת.</p>
+<div class="in" style="display:flex;flex-wrap:wrap;gap:18px;align-items:center;animation-delay:.55s">
+<a class="cta" href="#ready">אני רוצה את האפליקציה<span aria-hidden="true">←</span></a>
+<a class="btn-l" href="#how">איך זה עובד</a>
+</div>
+</div>
+<div class="in hp" style="flex:1 1 480px;min-width:0;position:relative;display:flex;flex-direction:column;align-items:center;gap:12px;padding-top:52px;animation-delay:.25s">
+<div class="app" aria-label="הדגמה של האפליקציה">
+<div class="app-top">
+<div><b><img src="../assets/img/budget-icon.svg" alt="">התקציב של משפחת לוי</b><small>הכול נשאר במכשיר ובדרייב שלכם</small></div>
+<span class="pill">＋ העלאת קבצים</span>
+</div>
+<div class="mon">
+<button id="m-next" type="button" aria-label="החודש הבא"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>
+<strong id="m-name"></strong>
+<button id="m-prev" type="button" aria-label="החודש הקודם"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+</div>
+<div class="kpis">
+<div class="kpi main"><span>נשאר לחיסכון</span><b class="num" id="k-left"></b></div>
+<div class="kpi"><span>נכנס</span><b class="num" id="k-in"></b></div>
+<div class="kpi"><span>יצא</span><b class="num" id="k-out"></b></div>
+</div>
+<div class="tabs" role="tablist">
+<button type="button" role="tab" data-t="sum" aria-selected="true">סיכום חודשי</button>
+<button type="button" role="tab" data-t="cat" aria-selected="false">לפי קטגוריה</button>
+<button type="button" role="tab" data-t="rev" aria-selected="false">לבדיקה <span id="rev-count"></span></button>
+</div>
+<div class="pane" id="pane"></div>
+</div>
+<span style="font-size:14px;color:rgba(20,20,19,.8)">הדגמה עם נתונים בדויים. אפשר ללחוץ על החצים ועל הלשוניות.</span>
+<div class="pop popn popc" aria-hidden="true" style=""><span class="ic" style="background:#F3D3C2">↑</span>3 קבצים נקראו מהבנק</div>
+<div class="pop popn popc" aria-hidden="true" style="animation-delay:2.5s"><span class="ic" style="background:#E6F4EA;color:#24804E">✓</span>64 תנועות מוינו לבד</div>
+<div class="pop popn popc" aria-hidden="true" style="animation-delay:5s"><span class="mono" style="font-size:11px;background:#F3D3C2;padding:3px 6px;border-radius:4px">0 ₪</span>בלי מנוי לאפליקציה</div>
+</div>
+</div>
+<div style="position:relative;border-top:1px solid rgba(20,20,19,.15);background:rgba(250,249,245,.12)">
+<div class="w" style="padding:22px 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;text-align:center">
+<div style="display:flex;flex-direction:column;gap:2px"><span class="shine" style="font-size:36px;font-weight:700;align-self:center">0 ₪</span><span style="font-size:14px;color:rgba(20,20,19,.8)">האפליקציה עצמה</span></div>
+<div style="display:flex;flex-direction:column;gap:2px"><span class="shine" style="font-size:36px;font-weight:700;align-self:center">בערך שעה</span><span style="font-size:14px;color:rgba(20,20,19,.8)">התחלה, פעם אחת</span></div>
+<div style="display:flex;flex-direction:column;gap:2px"><span class="shine" style="font-size:36px;font-weight:700;align-self:center">פעם בחודש</span><span style="font-size:14px;color:rgba(20,20,19,.8)">מעלים קבצים ורואים איפה עומדים</span></div>
+</div>
+</div>
+</section>
+
+<!-- פס רץ: תנועות שמתמיינות -->
+<div aria-hidden="true" style="background:#141413;padding:16px 0;overflow:hidden">
+<div class="ticker" style="gap:14px;white-space:nowrap;font-size:17px">
+<span style="display:inline-flex;align-items:center;gap:8px;background:#2A2A28;color:#FAF9F5;border-radius:999px;padding:8px 16px"><b class="mono" style="font-size:13px;color:#F3D3C2">-412.30</b>→ סופר ומזון</span><span style="display:inline-flex;align-items:center;gap:8px;background:#2A2A28;color:#FAF9F5;border-radius:999px;padding:8px 16px"><b class="mono" style="font-size:13px;color:#F3D3C2">-218.00</b>→ רכב ודלק</span><span style="display:inline-flex;align-items:center;gap:8px;background:#2A2A28;color:#FAF9F5;border-radius:999px;padding:8px 16px"><b class="mono" style="font-size:13px;color:#F3D3C2">-96.50</b>→ מסעדות</span><span style="display:inline-flex;align-items:center;gap:8px;background:#2A2A28;color:#FAF9F5;border-radius:999px;padding:8px 16px"><b class="mono" style="font-size:13px;color:#F3D3C2">-1,240.00</b>→ ילדים וחינוך</span><span style="display:inline-flex;align-items:center;gap:8px;background:#2A2A28;color:#FAF9F5;border-radius:999px;padding:8px 16px"><b class="mono" style="font-size:13px;color:#F3D3C2">-44.90</b>→ תקשורת</span><span style="display:inline-flex;align-items:center;gap:8px;background:#2A2A28;color:#FAF9F5;border-radius:999px;padding:8px 16px"><b class="mono" style="font-size:13px;color:#F3D3C2">-183.20</b>→ קניות</span><span style="display:inline-flex;align-items:center;gap:8px;background:#24804E;color:#FFFFFF;border-radius:999px;padding:8px 16px;font-weight:700">✓ מוין לבד · נשאר לחיסכון</span><span style="display:inline-flex;align-items:center;gap:8px;background:#2A2A28;color:#FAF9F5;border-radius:999px;padding:8px 16px"><b class="mono" style="font-size:13px;color:#F3D3C2">-412.30</b>→ סופר ומזון</span><span style="display:inline-flex;align-items:center;gap:8px;background:#2A2A28;color:#FAF9F5;border-radius:999px;padding:8px 16px"><b class="mono" style="font-size:13px;color:#F3D3C2">-218.00</b>→ רכב ודלק</span><span style="display:inline-flex;align-items:center;gap:8px;background:#2A2A28;color:#FAF9F5;border-radius:999px;padding:8px 16px"><b class="mono" style="font-size:13px;color:#F3D3C2">-96.50</b>→ מסעדות</span><span style="display:inline-flex;align-items:center;gap:8px;background:#2A2A28;color:#FAF9F5;border-radius:999px;padding:8px 16px"><b class="mono" style="font-size:13px;color:#F3D3C2">-1,240.00</b>→ ילדים וחינוך</span><span style="display:inline-flex;align-items:center;gap:8px;background:#2A2A28;color:#FAF9F5;border-radius:999px;padding:8px 16px"><b class="mono" style="font-size:13px;color:#F3D3C2">-44.90</b>→ תקשורת</span><span style="display:inline-flex;align-items:center;gap:8px;background:#2A2A28;color:#FAF9F5;border-radius:999px;padding:8px 16px"><b class="mono" style="font-size:13px;color:#F3D3C2">-183.20</b>→ קניות</span><span style="display:inline-flex;align-items:center;gap:8px;background:#24804E;color:#FFFFFF;border-radius:999px;padding:8px 16px;font-weight:700">✓ מוין לבד · נשאר לחיסכון</span>
+</div>
+</div>
+
+<!-- כאב אחד -->
+<section style="background:#FAF9F5;padding:120px 24px" id="pain">
+<div style="max-width:1000px;margin:0 auto;display:flex;flex-direction:column;gap:48px;align-items:center">
+<h2 class="h2 rv">מגיע סוף החודש,<br>והחשבון… <span class="mark-red">שוב קרוב לאפס</span></h2>
+<div style="width:100%;max-width:480px;display:flex;flex-direction:column;gap:12px" id="loop">
+<div class="ln" style="background:#FFFFFF;border-radius:18px;padding:14px 18px;box-shadow:0 16px 36px rgba(80,25,10,.12);display:flex;align-items:center;gap:14px;font-size:18px;font-weight:500;line-height:1.5"><span style="flex:none;width:36px;height:36px;border-radius:99px;background:#C8372D;color:#FFFFFF;display:grid;place-items:center;font-weight:700">!</span>מגיע סוף החודש, והחשבון שוב קרוב לאפס.</div><div class="ln" style="background:#FFFFFF;border-radius:18px;padding:14px 18px;box-shadow:0 16px 36px rgba(80,25,10,.12);display:flex;align-items:center;gap:14px;font-size:18px;font-weight:500;line-height:1.5"><span style="flex:none;width:36px;height:36px;border-radius:99px;background:#C8372D;color:#FFFFFF;display:grid;place-items:center;font-weight:700">?</span>פותחים את האפליקציה של הבנק וגוללים.</div><div class="ln" style="background:#FFFFFF;border-radius:18px;padding:14px 18px;box-shadow:0 16px 36px rgba(80,25,10,.12);display:flex;align-items:center;gap:14px;font-size:18px;font-weight:500;line-height:1.5"><span style="flex:none;width:36px;height:36px;border-radius:99px;background:#C8372D;color:#FFFFFF;display:grid;place-items:center;font-weight:700">?</span>סופר, אשראי, עוד אשראי. לא ברור מה זה.</div><div class="ln" style="background:#FFFFFF;border-radius:18px;padding:14px 18px;box-shadow:0 16px 36px rgba(80,25,10,.12);display:flex;align-items:center;gap:14px;font-size:18px;font-weight:500;line-height:1.5"><span style="flex:none;width:36px;height:36px;border-radius:99px;background:#C8372D;color:#FFFFFF;display:grid;place-items:center;font-weight:700">…</span>ומבטיחים לעצמנו שבחודש הבא נעקוב.</div>
+</div>
+</div>
+</section>
+
+<!-- השינוי -->
+<section class="deep" style="padding:120px 24px">
+<span class="blob" aria-hidden="true" style="width:520px;height:520px;top:-120px;left:-140px;background:#FFE3D3;opacity:.45"></span>
+<div class="dots-bg" aria-hidden="true"></div>
+<div style="position:relative;max-width:980px;margin:0 auto;text-align:center;display:flex;flex-direction:column;gap:28px">
+<p class="rv" style="margin:0;font-size:clamp(30px,4.4vw,58px);line-height:1.2;font-weight:700">הבעיה היא לא שאתם לא יודעים לחסוך.</p>
+<p class="rv" style="margin:0;font-size:clamp(30px,4.4vw,58px);line-height:1.2;font-weight:700"><span class="shine">הבעיה היא שאף אחד לא מסדר לכם את המספרים.</span></p>
+<p class="rv" style="margin:0 auto;max-width:640px;font-size:20px;line-height:1.7;color:rgba(20,20,19,.85)">את זה האפליקציה עושה. מעלים פעם בחודש את הקבצים מהבנק ומהאשראי, והיא ממיינת הכול ומראה כמה נשאר.</p>
+</div>
+</section>
+
+<!-- השוואה -->
+<section style="background:#FAF9F5;padding:110px 24px">
+<div style="max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:36px">
+<h2 class="h2 rv">לגלול באפליקציה של הבנק,<br>מול אפליקציה שמסדרת לכם</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px">
+<div class="tilt" style="background:#FCEDEB;border:2px solid #C8372D;border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:14px">
+<span style="font-size:22px;font-weight:700;color:#7A1E16">היום</span>
+<span style="display:flex;gap:12px;font-size:18px;line-height:1.55;color:#4a1610"><span style="color:#C8372D;font-weight:700">✕</span>גוללים בין עשרות תנועות, ולא ברור מה זה מה.</span><span style="display:flex;gap:12px;font-size:18px;line-height:1.55;color:#4a1610"><span style="color:#C8372D;font-weight:700">✕</span>האשראי יורד בחיוב אחד גדול, בלי לדעת על מה.</span><span style="display:flex;gap:12px;font-size:18px;line-height:1.55;color:#4a1610"><span style="color:#C8372D;font-weight:700">✕</span>אין יעד, אז אין איך לדעת אם חרגנו.</span><span style="display:flex;gap:12px;font-size:18px;line-height:1.55;color:#4a1610"><span style="color:#C8372D;font-weight:700">✕</span>מבטיחים שבחודש הבא נעקוב, ושוב לא.</span>
+</div>
+<div class="tilt" style="background:#EEF7F1;border:2px solid #24804E;border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:14px">
+<span style="font-size:22px;font-weight:700;color:#1B5E3A">עם האפליקציה</span>
+<span style="display:flex;gap:12px;font-size:18px;line-height:1.55;color:#10402a"><span style="color:#24804E;font-weight:700">✓</span>כל הוצאה נכנסת לקטגוריה לבד.</span><span style="display:flex;gap:12px;font-size:18px;line-height:1.55;color:#10402a"><span style="color:#24804E;font-weight:700">✓</span>רואים כמה נכנס, כמה יצא וכמה נשאר לחיסכון.</span><span style="display:flex;gap:12px;font-size:18px;line-height:1.55;color:#10402a"><span style="color:#24804E;font-weight:700">✓</span>יעד לכל קטגוריה, ורואים מה בתוך היעד ומה בחריגה.</span><span style="display:flex;gap:12px;font-size:18px;line-height:1.55;color:#10402a"><span style="color:#24804E;font-weight:700">✓</span>מסך אחד ברור לפגישה החודשית שלכם.</span>
+</div>
+</div>
+</div>
+</section>
+
+<!-- פרטיות, במקום "כמה זה עולה" -->
+<section class="deep" style="padding:120px 24px" id="privacy">
+<span class="blob" aria-hidden="true" style="width:520px;height:520px;top:10%;right:-160px;background:#FFE3D3;opacity:.45"></span>
+<div class="dots-bg" aria-hidden="true"></div>
+<div style="position:relative;max-width:1000px;margin:0 auto;display:flex;flex-direction:column;gap:48px">
+<div class="rv" style="text-align:center;display:flex;flex-direction:column;gap:18px;align-items:center">
+<div style="position:relative;display:inline-block"><span style="font-size:clamp(64px,10vw,150px);font-weight:700;line-height:1">שרת</span><svg aria-hidden="true" viewBox="0 0 400 60" preserveAspectRatio="none" style="position:absolute;left:-8%;right:-8%;top:24%;width:116%;height:40px;overflow:visible"><path class="draw" d="M5 34 C 120 22, 260 42, 395 26" fill="none" stroke="#C8372D" stroke-width="10" stroke-linecap="round"></path></svg></div>
+<span style="font-size:clamp(22px,2.6vw,30px);font-weight:700;max-width:760px">אין שרת ואין חברה מאחורי זה. הכסף שלכם לא יוצא מהבית.</span>
+<span style="font-size:18px;line-height:1.7;max-width:680px;color:rgba(20,20,19,.85)">האפליקציה רצה בתוך הדפדפן, והדף נעול כך שלא יכול לשלוח מידע לשום מקום. הגיבוי נשמר מוצפן בסיסמה בתיקייה שלכם ב-Google Drive, וגם Google לא יכולה לקרוא אותו.</span>
+</div>
+<div class="tilt" style="background:#FFFFFF;border-radius:30px;padding:clamp(24px,4vw,44px);box-shadow:0 50px 100px rgba(80,25,10,.35);display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px">
+<div style="display:flex;flex-direction:column;gap:12px"><span style="font-size:20px;font-weight:700;color:#1B5E3A">נשאר אצלכם</span><span style="display:flex;gap:12px;font-size:18px;line-height:1.55;color:#10402a"><span style="color:#24804E;font-weight:700">✓</span>התנועות מהבנק ומהאשראי</span><span style="display:flex;gap:12px;font-size:18px;line-height:1.55;color:#10402a"><span style="color:#24804E;font-weight:700">✓</span>הקטגוריות והיעדים</span><span style="display:flex;gap:12px;font-size:18px;line-height:1.55;color:#10402a"><span style="color:#24804E;font-weight:700">✓</span>מה שסיווגתם ביד</span><span style="display:flex;gap:12px;font-size:18px;line-height:1.55;color:#10402a"><span style="color:#24804E;font-weight:700">✓</span>הגיבוי המוצפן בדרייב שלכם</span></div>
+<div style="display:flex;flex-direction:column;gap:12px"><span style="font-size:20px;font-weight:700;color:#7A1E16">לא נשמר אף פעם</span><span style="display:flex;gap:12px;font-size:18px;line-height:1.55;color:#4a1610"><span style="color:#C8372D;font-weight:700">✕</span>סיסמאות לבנק</span><span style="display:flex;gap:12px;font-size:18px;line-height:1.55;color:#4a1610"><span style="color:#C8372D;font-weight:700">✕</span>מספרי חשבון</span><span style="display:flex;gap:12px;font-size:18px;line-height:1.55;color:#4a1610"><span style="color:#C8372D;font-weight:700">✕</span>מספרי כרטיס מלאים</span><span style="display:flex;gap:12px;font-size:18px;line-height:1.55;color:#4a1610"><span style="color:#C8372D;font-weight:700">✕</span>הקבצים המקוריים מהבנק</span><span class="small">מכרטיס נשמרות רק 4 הספרות האחרונות, כדי להבחין בין הכרטיסים.</span></div>
+</div>
+</div>
+</section>
+
+<!-- מה יהיה לכם -->
+<section style="background:#FAF9F5;padding:110px 24px" id="how">
+<div style="max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:30px">
+<div class="rv" style="display:flex;flex-direction:column;gap:14px;align-items:center"><span class="kick">בערך שעה, פעם אחת</span><h2 class="h2">מה יהיה לכם אחרי הערכה</h2><p class="sub">חמישה צעדים, ואחר כך רק להעלות קבצים פעם בחודש.</p></div>
+<div class="steps" role="tablist" id="steps"></div>
+<div class="stage" id="stage"></div>
+<div class="feat" id="feat" style="margin-top:30px"></div>
+</div>
+</section>
+
+<!-- שיחת ההתאמה -->
+<section class="deep" style="padding:110px 24px" id="chat">
+<span class="blob" aria-hidden="true" style="width:460px;height:460px;bottom:-160px;right:5%;background:#B5533A;opacity:.5"></span>
+<div class="dots-bg" aria-hidden="true"></div>
+<div style="position:relative;max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;gap:40px;align-items:center">
+<div style="flex:1 1 380px;display:flex;flex-direction:column;gap:18px">
+<span class="chip"><i></i>כמו שיחה עם יועצת שמכירה את הבית</span>
+<h2 style="margin:0;font-size:clamp(34px,4.4vw,58px);line-height:1.15;font-weight:700">Claude מראיין אתכם,<br>והאפליקציה נבנית סביבכם</h2>
+<p style="margin:0;font-size:19px;line-height:1.7;color:rgba(20,20,19,.85)">אחרי שכותבים "תתחיל", Claude שואל בסבבים קצרים: מי בבית, איזה בנק וכרטיסי אשראי, קטגוריות ויעדים, ומה חשוב לראות במסך הראשי. לכל שאלה יש תשובה מומלצת, ואפשר פשוט להסכים ולהמשיך.</p>
+<p style="margin:0;font-size:17px;line-height:1.7;color:rgba(20,20,19,.85)">בנק שהאפליקציה עוד לא מכירה? נותנים ל-Claude קובץ לדוגמה, והוא מלמד אותה לקרוא אותו.</p>
+<button class="btn-l" type="button" id="chat-reset" style="align-self:flex-start">להתחיל את ההדגמה מחדש</button>
+</div>
+<div style="flex:1 1 460px;min-width:0">
+<div class="chat" aria-label="הדגמה של שיחה עם Claude">
+<div class="chat-head"><i></i>Claude Code · budget-kit<small>הדגמה</small></div>
+<div class="msgs" id="msgs" aria-live="polite"></div>
+<div class="opts" id="opts"></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- למי זה מתאים -->
+<section style="background:#FAF9F5;padding:110px 24px" id="fit">
+<div style="max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:36px">
+<h2 class="h2 rv">למי זה מתאים, ולמי לא</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px">
+<div class="tilt" style="background:#EEF7F1;border:2px solid #24804E;border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:14px">
+<span style="font-size:22px;font-weight:700;color:#1B5E3A">זה בשבילכם אם</span>
+<span style="display:flex;gap:12px;font-size:18px;line-height:1.55;color:#10402a"><span style="color:#24804E;font-weight:700">✓</span>רוצים לראות לאן הולך הכסף, בלי לשבת על אקסל.</span><span style="display:flex;gap:12px;font-size:18px;line-height:1.55;color:#10402a"><span style="color:#24804E;font-weight:700">✓</span>חשוב לכם שהמידע על הכסף יישאר רק אצלכם.</span><span style="display:flex;gap:12px;font-size:18px;line-height:1.55;color:#10402a"><span style="color:#24804E;font-weight:700">✓</span>מוכנים לשעה אחת של התחלה, ואז כמה דקות בחודש.</span><span style="display:flex;gap:12px;font-size:18px;line-height:1.55;color:#10402a"><span style="color:#24804E;font-weight:700">✓</span>כבר יש לכם מנוי בתשלום ל־Claude, ועבדתם עם Claude Code.</span>
+</div>
+<div class="tilt" style="background:#FCEDEB;border:2px solid #C8372D;border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:14px">
+<span style="font-size:22px;font-weight:700;color:#7A1E16">זה לא בשבילכם אם</span>
+<span style="display:flex;gap:12px;font-size:18px;line-height:1.55;color:#4a1610"><span style="color:#C8372D;font-weight:700">✕</span>מחפשים חיבור אוטומטי לבנק. כאן מעלים קבצים פעם בחודש.</span><span style="display:flex;gap:12px;font-size:18px;line-height:1.55;color:#4a1610"><span style="color:#C8372D;font-weight:700">✕</span>מחפשים ייעוץ פיננסי. האפליקציה מראה את המספרים, לא אומרת מה לעשות איתם.</span><span style="display:flex;gap:12px;font-size:18px;line-height:1.55;color:#4a1610"><span style="color:#C8372D;font-weight:700">✕</span>אין לכם מחשב. ההתחלה נעשית במחשב.</span>
+<span style="display:flex;gap:12px;font-size:18px;line-height:1.55;color:#4a1610"><span style="color:#C8372D;font-weight:700">✕</span>עוד לא פתחתם את Claude Code. כדאי להתחיל מהמדריך החינמי <a href="../free/#claude" style="font-weight:700">"מה זה בכלל Claude?"</a>.</span>
+</div>
+</div>
+</div>
+</section>
+
+<!-- אודות -->
+<section class="deep" style="padding:120px 24px" id="about">
+<span class="blob" aria-hidden="true" style="width:520px;height:520px;top:10%;right:-160px;background:#FFE3D3;opacity:.45"></span>
+<div class="dots-bg" aria-hidden="true"></div>
+<div style="position:relative;max-width:1000px;margin:0 auto;display:flex;flex-direction:column;gap:56px">
+<div class="rv" style="text-align:center;display:flex;flex-direction:column;gap:18px;align-items:center">
+<div style="position:relative;display:inline-block"><span style="font-size:clamp(56px,9vw,130px);font-weight:700;line-height:1">"מה, כבר נגמר?"</span><svg aria-hidden="true" viewBox="0 0 400 60" preserveAspectRatio="none" style="position:absolute;left:-4%;right:-4%;top:24%;width:108%;height:40px;overflow:visible"><path class="draw" d="M5 34 C 120 22, 260 42, 395 26" fill="none" stroke="#C8372D" stroke-width="10" stroke-linecap="round"></path></svg></div>
+<span style="font-size:clamp(22px,2.6vw,30px);font-weight:700">היום: פעם בחודש אנחנו רואים איפה עמדנו ביעדים.</span>
+</div>
+<div class="tilt" style="background:#FFFFFF;border-radius:30px;padding:clamp(24px,4vw,44px);box-shadow:0 50px 100px rgba(80,25,10,.35);display:flex;flex-direction:column;gap:22px">
+<div style="display:flex;flex-wrap:wrap;gap:28px;align-items:center">
+<span class="ring" style="flex:none;width:150px;height:150px;box-sizing:border-box;padding:4px"><img src="../assets/img/lior-about.jpg" alt="ליאור דרומי" style="width:100%;height:100%;object-fit:cover;object-position:center 15%;box-sizing:border-box;border-width:4px"></span>
+<div style="flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:6px">
+<span class="mono" style="font-size:18px;font-weight:500">lior.dromi</span>
+<h2 style="margin:0;font-size:clamp(28px,3.4vw,42px);line-height:1.15;font-weight:700">אני ליאור דרומי, וזה מה שהאפליקציה הזאת עשתה אצלנו</h2>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:14px;font-size:18px;line-height:1.75">
+<p style="margin:0">כשיניב ואני עברנו לגור ביחד, הגדרנו יעדים: לטוס לחו"ל, ואולי ביום מן הימים לבנות בית. אבל היו חודשים שלא עברנו על התקציב, ופשוט התפזרנו.</p>
+<p style="margin:0">היום אנחנו מעלים לה פעם בחודש את הנתונים של החודש הקודם, ורואים מול העיניים איפה עמדנו ביעדים, איפה לא, וכמה נוכל לחסוך.</p>
+<p style="margin:0">בניתי אותה עם Claude, אחרי שעוקבת כתבה לי שהיא רוצה בדיוק אפליקציה כזאת. וזה בא לי בול בפוני. והיופי הוא שכל אחד מקבל אפליקציה משלו: Claude מראיין אתכם, ומה שחשוב לכם הוא מה שתראו במסך.</p>
+<p style="margin:0">ובערכה הזאת אני נותנת לכם את כל מה שצריך כדי לבנות אותה אצלכם. מעלים את התיקייה ל־Claude, ואומרים לו "בוא נתחיל".</p>
+<p class="hand" style="margin:6px 0 0;font-size:36px;line-height:1.2;color:#B5533A">ולאן אתם רוצים לחסוך?</p>
+</div>
+<a class="cta-t" href="#ready" style="align-self:flex-start">אני רוצה את האפליקציה<span aria-hidden="true">←</span></a>
+</div>
+</div>
+</section>
+
+<!-- המלצות -->
+<section style="background:#FAF9F5;padding:110px 24px" id="proof">
+<div style="max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:30px;text-align:center">
+<h2 class="h2 rv">מה כתבו לי על המדריכים שלי</h2>
+<div data-proof></div>
+</div>
+</section>
+
+<!-- הנעה אחרונה -->
+<section class="deep" style="padding:130px 24px;text-align:center" id="ready">
+<div class="rays" aria-hidden="true"></div>
+<div class="dots-bg" aria-hidden="true"></div>
+<div style="position:relative;max-width:1080px;margin:0 auto;display:flex;flex-wrap:wrap;gap:40px;align-items:center">
+<div style="flex:1 1 420px;display:flex;flex-direction:column;gap:22px;align-items:center">
+<h2 style="margin:0;font-size:clamp(36px,5vw,68px);line-height:1.1;font-weight:700"><span class="shine">החודש הבא שלכם</span><br><span class="shine">יכול להיגמר עם מספר ברור</span></h2>
+<p style="margin:0;font-size:19px;line-height:1.7;color:rgba(20,20,19,.85)">מה צריך לפני שמתחילים? אפשר לסמן מה כבר יש.</p>
+<p id="ready-msg" aria-live="polite"></p>
+<a class="cta" aria-disabled="true" role="link" id="dl">ההורדה תיפתח בקרוב</a>
+<span style="font-size:15px;color:rgba(20,20,19,.8)">הערכה תעלה להורדה אחרי שהחיבור ל-Google Drive יהיה מוכן ונבדק.</span>
+</div>
+<div class="checks" id="checks" style="flex:1 1 380px"></div>
+</div>
+</section>
+
+<!-- שאלות נפוצות -->
+<section style="background:#FAF9F5;padding:110px 24px" id="faq">
+<div style="max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:14px">
+<h2 class="h2 rv" style="margin-bottom:20px">שאלות נפוצות</h2>
+<div id="faqs" style="display:flex;flex-direction:column;gap:12px"></div>
+</div>
+</section>
+
+<footer style="background:#141413;color:#FAF9F5;padding:34px 24px">
+<div class="w" style="display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap;align-items:center;font-size:15px">
+<span>התקציב של הבית · ערכת התחלה חינמית, בלי שירות או חברה מאחוריה ובלי איסוף מידע.</span>
+<span><a href="../" style="font-weight:700;color:#F3D3C2">לאתר של ליאור דרומי</a> · <a href="#top">חזרה למעלה</a></span>
+</div>
+</footer>
+<script>
+{
+const $ = s => document.querySelector(s);
+const ils = a => (a / 100).toLocaleString('he-IL', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ₪';
+const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+
+const months = [
+  { n: 'אוקטובר 2026', inc: 2963000, cats: { 'דיור': 618400, 'סופר ומזון': 398230, 'ילדים וחינוך': 352000, 'רכב ודלק': 214560, 'ביטוחים': 118790, 'חשמל ומים': 0, 'מסעדות': 134620, 'קניות': 98340, 'תקשורת': 44890, 'חיסכון': 300000 } },
+  { n: 'נובמבר 2026', inc: 2963000, cats: { 'דיור': 618400, 'סופר ומזון': 436815, 'ילדים וחינוך': 352000, 'רכב ודלק': 251260, 'ביטוחים': 118790, 'חשמל ומים': 171240, 'מסעדות': 97300, 'קניות': 182980, 'תקשורת': 44890, 'חיסכון': 300000 } },
+  { n: 'דצמבר 2026', inc: 3112000, cats: { 'דיור': 618400, 'סופר ומזון': 409460, 'ילדים וחינוך': 367500, 'רכב ודלק': 198840, 'ביטוחים': 118790, 'חשמל ומים': 0, 'מסעדות': 141250, 'קניות': 121120, 'תקשורת': 44890, 'חיסכון': 300000 } },
+];
+const targets = { 'דיור': 620000, 'סופר ומזון': 420000, 'ילדים וחינוך': 350000, 'רכב ודלק': 230000, 'ביטוחים': 120000, 'חשמל ומים': 90000, 'מסעדות': 120000, 'קניות': 150000, 'תקשורת': 45000, 'חיסכון': 300000 };
+let mi = 2, tab = 'sum', cat = 'סופר ומזון';
+const review = [
+  { d: '03/12', m: 'העברה ב-Bit', a: 25000, c: '' },
+  { d: '07/12', m: 'חנות השכונה', a: 4390, c: '' },
+];
+function totals(i) {
+  const c = months[i].cats; let out = 0;
+  for (const k in c) if (k !== 'חיסכון') out += c[k];
+  return { inc: months[i].inc, out, left: months[i].inc - out };
+}
+function status(k, i) {
+  const v = months[i].cats[k], t = targets[k];
+  if (k === 'חשמל ומים') {
+    const two = v + (i > 0 ? months[i - 1].cats[k] : 0);
+    if (v === 0) return { p: 0, cls: 'two', txt: 'דו-חודשי' };
+    return two <= t * 2 ? { p: two / (t * 2), cls: '', txt: '✓ תקין · דו-חודשי' } : { p: 1, cls: 'over', txt: 'חריגה' };
+  }
+  if (k === 'חיסכון') return { p: Math.min(1, v / t), cls: '', txt: v >= t ? '✓ היעד הושג' : Math.round(v / t * 100) + '%' };
+  const p = v / t;
+  return p <= 1.01 ? { p, cls: '', txt: '✓ תקין · ' + Math.round(p * 100) + '%' } : { p: 1, cls: 'over', txt: 'חריגה · ' + Math.round(p * 100) + '%' };
+}
+function drawApp() {
+  const t = totals(mi);
+  $('#m-name').textContent = months[mi].n;
+  $('#k-left').textContent = ils(t.left);
+  $('#k-in').textContent = ils(t.inc);
+  $('#k-out').textContent = ils(t.out);
+  $('#m-prev').disabled = mi === 0; $('#m-next').disabled = mi === months.length - 1;
+  const open = review.filter(r => !r.c).length;
+  $('#rev-count').textContent = open ? '(' + open + ')' : '';
+  document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.t === tab));
+  const pane = $('#pane');
+  if (tab === 'sum') {
+    pane.innerHTML = Object.keys(targets).map(k => {
+      const s = status(k, mi);
+      return `<div class="row"><span>${k}</span><div class="bar"><i class="${s.cls}" style="width:${Math.round(s.p * 100)}%"></i></div><span class="st ${s.cls}">${s.txt}</span></div>`;
+    }).join('');
+  } else if (tab === 'cat') {
+    const max = Math.max(targets[cat], ...months.map(m => m.cats[cat])) * 1.1;
+    pane.innerHTML = `<div class="catsel">${Object.keys(targets).map(k => `<button type="button" data-c="${k}" aria-pressed="${k === cat}">${k}</button>`).join('')}</div>
+      <div class="chart"><span class="tl" style="bottom:${targets[cat] / max * 126}px"></span>${months.map((m, i) => `<div class="${i === mi ? 'now' : ''}" style="height:${Math.max(2, m.cats[cat] / max * 126)}px"><em class="num">${ils(m.cats[cat]).replace(/\.\d\d ₪$/, ' ₪')}</em><span>${m.n.split(' ')[0]}</span></div>`).join('')}</div>
+      <p class="small" style="margin-top:32px">הקו המקווקו הוא היעד החודשי: ${ils(targets[cat])}</p>`;
+  } else {
+    const opts = ['', ...Object.keys(targets)];
+    pane.innerHTML = `<p class="small">תנועות שהאפליקציה לא הכירה. בוחרים קטגוריה, והיא זוכרת לפעם הבאה.</p><div class="rev">${review.map((r, i) => `<div><span>${r.d} · ${r.m} · <b class="num">${ils(r.a)}</b></span><select data-i="${i}" aria-label="קטגוריה">${opts.map(o => `<option ${o === r.c ? 'selected' : ''} value="${o}">${o || 'בחירת קטגוריה'}</option>`).join('')}</select></div>`).join('')}</div><p class="small" id="rev-msg" aria-live="polite" style="margin-top:10px"></p>`;
+  }
+}
+$('#m-prev').addEventListener('click', () => { if (mi > 0) { mi--; drawApp(); } });
+$('#m-next').addEventListener('click', () => { if (mi < months.length - 1) { mi++; drawApp(); } });
+document.querySelector('.tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { tab = b.dataset.t; drawApp(); } });
+$('#pane').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (b) { cat = b.dataset.c; drawApp(); } });
+$('#pane').addEventListener('change', e => {
+  const s = e.target.closest('select'); if (!s) return;
+  const r = review[+s.dataset.i]; r.c = s.value;
+  drawApp();
+  if (r.c) $('#rev-msg').textContent = `✓ נשמר. "${r.m}" יסווג מעכשיו כ"${r.c}".`;
+});
+
+const C = { ink: '#141413', mut: '#5E5D59', sand: '#E8E6DC', o: '#D97757', t: '#B5533A', p: '#F3D3C2', cr: '#FAF9F5' };
+const F = 'font-family="IBM Plex Sans Hebrew, sans-serif"';
+const icons = {
+  zip: `<svg viewBox="0 0 420 260"><rect x="230" y="40" width="130" height="170" fill="${C.p}"/><rect x="282" y="40" width="26" height="170" fill="${C.o}" opacity=".45"/><rect x="274" y="96" width="42" height="40" fill="${C.t}"/><text x="295" y="236" text-anchor="middle" font-size="15" fill="${C.mut}" ${F}>budget-kit.zip</text><path d="M210 125 h-60" stroke="${C.o}" stroke-width="8"/><path d="M160 108 l-18 17 18 17" fill="none" stroke="${C.o}" stroke-width="8"/><path d="M30 72 h40 l12 14 h40 v122 h-92z" fill="${C.ink}"/><rect x="36" y="98" width="80" height="8" fill="${C.p}"/><text x="76" y="236" text-anchor="middle" font-size="15" fill="${C.mut}" ${F}>תיקייה רגילה</text></svg>`,
+  connect: `<svg viewBox="0 0 420 260"><rect x="40" y="30" width="340" height="200" fill="${C.cr}" stroke="${C.ink}" stroke-width="2"/><rect x="41" y="31" width="338" height="36" fill="${C.sand}"/><rect x="150" y="40" width="56" height="20" fill="${C.cr}"/><rect x="214" y="40" width="56" height="20" fill="${C.o}"/><text x="242" y="55" text-anchor="middle" font-size="13" fill="${C.ink}" ${F}>Code</text><rect x="70" y="92" width="280" height="44" fill="#fff" stroke="${C.ink}" stroke-width="2"/><path d="M314 104 h14 l5 6 h14 v20 h-33z" fill="${C.ink}"/><text x="300" y="120" text-anchor="end" font-size="16" fill="${C.ink}" ${F}>budget-kit</text><rect x="70" y="166" width="280" height="40" fill="#fff" stroke="${C.sand}" stroke-width="2"/><text x="330" y="191" text-anchor="end" font-size="17" font-weight="700" fill="${C.ink}" ${F}>תתחיל</text><circle cx="94" cy="186" r="12" fill="${C.o}"/></svg>`,
+  talk: `<svg viewBox="0 0 420 260"><rect x="190" y="30" width="190" height="56" fill="${C.cr}" stroke="${C.sand}" stroke-width="2"/><rect x="210" y="48" width="140" height="10" fill="${C.sand}"/><rect x="210" y="64" width="100" height="10" fill="${C.sand}"/><rect x="40" y="104" width="150" height="44" fill="${C.p}"/><rect x="60" y="121" width="100" height="10" fill="${C.o}"/><rect x="190" y="166" width="190" height="56" fill="${C.cr}" stroke="${C.sand}" stroke-width="2"/><rect x="210" y="184" width="150" height="10" fill="${C.sand}"/><rect x="210" y="200" width="80" height="10" fill="${C.sand}"/></svg>`,
+  drive: `<svg viewBox="0 0 420 260"><rect x="250" y="56" width="120" height="150" fill="${C.cr}" stroke="${C.ink}" stroke-width="2"/><rect x="266" y="76" width="88" height="10" fill="${C.sand}"/><rect x="266" y="94" width="60" height="10" fill="${C.sand}"/><rect x="282" y="130" width="56" height="44" fill="${C.o}"/><path d="M292 132 v-10 a18 18 0 0 1 36 0 v10" fill="none" stroke="${C.t}" stroke-width="7"/><text x="310" y="228" text-anchor="middle" font-size="15" fill="${C.mut}" ${F}>גיבוי מוצפן</text><path d="M230 131 h-50" stroke="${C.o}" stroke-width="8"/><path d="M190 114 l-18 17 18 17" fill="none" stroke="${C.o}" stroke-width="8"/><path d="M40 168 a34 34 0 0 1 20-58 a44 44 0 0 1 84 8 a28 28 0 0 1 4 50z" fill="${C.sand}"/><path d="M68 150 h20 l6 7 h26 v24 h-52z" fill="${C.ink}"/><text x="94" y="228" text-anchor="middle" font-size="15" fill="${C.mut}" ${F}>הדרייב שלכם</text></svg>`,
+  monthly: `<svg viewBox="0 0 420 260"><rect x="230" y="40" width="140" height="170" fill="${C.cr}" stroke="${C.ink}" stroke-width="2"/><rect x="231" y="41" width="138" height="38" fill="${C.ink}"/><text x="300" y="66" text-anchor="middle" font-size="16" fill="${C.cr}" font-weight="700" ${F}>פעם בחודש</text>${[0,1,2,3].map(r=>[0,1,2,3].map(c=>`<rect x="${246+c*30}" y="${94+r*28}" width="20" height="18" fill="${r===1&&c===1?C.o:C.sand}"/>`).join('')).join('')}<rect x="50" y="60" width="130" height="140" fill="#fff" stroke="${C.ink}" stroke-width="2"/><rect x="70" y="150" width="20" height="32" fill="${C.p}"/><rect x="100" y="120" width="20" height="62" fill="${C.o}"/><rect x="130" y="96" width="20" height="86" fill="${C.p}"/><rect x="70" y="76" width="80" height="10" fill="${C.sand}"/></svg>`,
+};
+const steps = [
+  { t: 'מורידים ומחלצים', ic: 'zip', body: `<ol><li>מורידים את הקובץ budget-kit.zip.</li><li>לחיצה ימנית על הזיפ ובוחרים <b>"חלץ הכול"</b>.</li><li>מעבירים את התיקייה שנוצרה למקום קבוע, למשל "המסמכים שלי".</li></ol><p class="tip">חשוב לחלץ. כשפותחים קובץ ישר מתוך הזיפ, האפליקציה נטענת רק חלקית.</p>` },
+  { t: 'מחברים ל-Claude', ic: 'connect', body: `<ol><li>פותחים את אפליקציית Claude למחשב, בלשונית <b>Code</b>.</li><li>בוחרים את התיקייה budget-kit.</li><li>כותבים: <b>תתחיל</b></li></ol><p class="small">צריך מנוי Claude בתשלום שכולל את Claude Code.</p>` },
+  { t: 'עונים על שאלות', ic: 'talk', body: `<p>Claude שואל בסבבים קצרים על בני הבית, הבנק והכרטיסים, הקטגוריות והיעדים, ואיך המסך הראשי ייראה.</p><p>בסוף הוא מכין קובץ הגדרות אחד, בודק את האפליקציה על הקבצים האמיתיים ומראה את המספרים.</p><p class="tip">כדאי להכין מראש קובץ פירוט של חודש אחד מכל בנק וחברת אשראי.</p>` },
+  { t: 'מחברים את Google Drive', ic: 'drive', body: `<p>האפליקציה שומרת גיבוי של התנועות בתיקייה שלכם ב-Google Drive, <b>מוצפן בסיסמה</b> שרק אתם יודעים.</p><ol><li>Claude מלווה אתכם בהגדרה חד-פעמית בחשבון הגוגל, מסך אחרי מסך. בערך 10 דקות, בחינם.</li><li>מתחברים מתוך האפליקציה ובוחרים סיסמה לאפליקציה (לא של הבנק ולא של גוגל). <b>בכל מכשיר חדש, אחרי ההתחברות לגוגל, מקלידים את הסיסמה הזו.</b></li><li><b>מצרפים את בן או בת הבית בקישור בוואטסאפ</b>, ישר מהאפליקציה. הם לוחצים "התחברות" עם חשבון הגוגל שלהם ומקלידים את אותה סיסמה, שאומרים להם פנים אל פנים.</li></ol><p class="tip">שוכחים את הסיסמה? אי אפשר לשחזר את הגיבוי. זה המחיר של פרטיות אמיתית, ואת הקבצים מהבנק תמיד אפשר להעלות מחדש.</p>` },
+  { t: 'פעם בחודש', ic: 'monthly', body: `<ol><li>מורידים את הקבצים מהבנק ומחברות האשראי.</li><li>לוחצים "העלאת קבצים", או גוררים אותם לחלון.</li><li>מסווגים את מה שבלשונית "לבדיקה". האפליקציה זוכרת לפעם הבאה.</li><li>יושבים ביחד מול הסיכום החודשי.</li></ol>` },
+];
+let si = 0;
+function drawSteps() {
+  $('#steps').innerHTML = steps.map((s, i) => `<button type="button" role="tab" data-s="${i}" aria-selected="${i === si}"><b>${i + 1}</b><span>${s.t}</span></button>`).join('');
+  $('#stage').innerHTML = `<div><h3 style="font-weight:700;margin-bottom:12px">${steps[si].t}</h3>${steps[si].body}</div><div class="ill" aria-hidden="true">${icons[steps[si].ic]}</div>`;
+}
+$('#steps').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { si = +b.dataset.s; drawSteps(); } });
+
+const script = [
+  { c: 'שלום! אשאל כמה שאלות על הבית, ואז אכין את האפליקציה. זה לוקח בערך שעה, וכל מה שנאמר כאן נשאר בתיקייה הזו במחשב.\n\nנתחיל: מי מנהל את הכסף בבית?', o: ['אני ובן או בת הזוג', 'רק אני'] },
+  { c: 'מעולה. יש לכם חשבון משותף? אם כן, ההמלצה היא שכל אחד יראה את כל התנועות. אם חשובה פרטיות, נסדר את זה אחרת.', o: ['חשבון משותף, שנינו רואים הכול', 'כל אחד בנפרד'] },
+  { c: 'רשמתי. באיזה בנק החשבון, ואילו כרטיסי אשראי יש? מספיק שם החברה ו-4 הספרות האחרונות, לא מספר מלא.', o: ['לאומי, ויזה של כאל ומאסטרקארד של מקס', 'בנק אחר'] },
+  { c: 'את לאומי האפליקציה כבר מכירה. לכאל ולמקס עוד אין לה קורא.\nצריך קובץ פירוט של חודש אחד מכל אחד מהם. אלמד אותה לקרוא אותם ואבדוק שהסכומים מתאימים לסה"כ שבקובץ.', o: ['הנה הקבצים'] },
+  { c: '✓ הוספתי קורא לכאל ולמקס.\n✓ 64 תנועות נקלטו, והסכום בכל קובץ מתאים לסה"כ עד האגורה.\n\nעכשיו יעדים: להציע יעד חודשי לכל קטגוריה לפי מה שיצא בפועל?', o: ['כן, תציע', 'יש לנו יעדים משלנו'] },
+  { c: 'הצעה, מעוגלת:\nסופר ומזון 4,200 ₪ · רכב ודלק 2,300 ₪ · מסעדות 1,200 ₪ · ילדים וחינוך 3,500 ₪\n\nואחרון לסבב הזה: מה הכי חשוב לראות במבט אחד במסך הראשי?', o: ['כמה נשאר החודש', 'מצב מול היעדים', 'כמה חסכנו'] },
+  { c: 'מצוין, זה יהיה בראש המסך.\nנשאר לחבר את Google Drive: האפליקציה תשמור שם גיבוי מוצפן, וכך הנתונים יהיו גם בטלפון. נעשה את זה ביחד, צעד אחרי צעד.', o: ['בואו נחבר'] },
+  { c: '✓ Google Drive מחובר והגיבוי מוצפן.\nהאפליקציה מוכנה.\n\nפותחים אותה בכתובת שלכם. לבן או בת הבית שולחים קישור הזמנה בוואטסאפ, והם מתחברים עם אותה סיסמה.', o: [] },
+];
+let ci = 0, log = [];
+function drawChat() {
+  const box = $('#msgs');
+  box.innerHTML = log.map(m => `<div class="m ${m.w}">${esc(m.t)}</div>`).join('');
+  const step = script[ci];
+  $('#opts').innerHTML = step && log.length && log[log.length - 1].w === 'c' ? step.o.map(o => `<button type="button">${o}</button>`).join('') : '';
+  box.scrollTop = box.scrollHeight;
+}
+function claudeSays() {
+  const box = $('#msgs');
+  const ty = document.createElement('div'); ty.className = 'typing'; ty.textContent = 'Claude כותב…';
+  box.append(ty); box.scrollTop = box.scrollHeight; $('#opts').innerHTML = '';
+  const fast = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  setTimeout(() => { log.push({ w: 'c', t: script[ci].c }); drawChat(); }, fast ? 0 : 700);
+}
+function startChat() { ci = 0; log = [{ w: 'u', t: 'תתחיל' }]; drawChat(); claudeSays(); }
+$('#opts').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  log.push({ w: 'u', t: b.textContent }); ci++; drawChat();
+  if (script[ci]) claudeSays();
+});
+$('#chat-reset').addEventListener('click', startChat);
+
+const fi = p => `<svg viewBox="0 0 44 44" fill="none" stroke="#141413" stroke-width="2.5" stroke-linejoin="round"><rect width="44" height="44" fill="#F3D3C2" stroke="none"/>${p}</svg>`;
+const feats = [
+  { t: 'קוראת את הקבצים מהבנק', d: 'אקסל או PDF, ומזהה לבד מאיזה בנק או חברת אשראי כל קובץ.', i: fi('<path d="M14 11h11l5 5v17H14z"/><path d="M18 23h8M18 27h8"/>') },
+  { t: 'בלי כפילויות', d: 'אותו קובץ הועלה פעמיים? שום דבר לא נספר פעמיים, וגם החיוב המרוכז של האשראי בעו"ש לא.', i: fi('<rect x="12" y="15" width="13" height="16"/><path d="M19 15v-3h13v16h-7"/>') },
+  { t: 'לומדת מתיקונים', d: 'כל הוצאה מקבלת קטגוריה. תיקון אחד, והיא זוכרת לפעם הבאה.', i: fi('<path d="M13 23l6 6 12-13"/>') },
+  { t: 'יעד לכל קטגוריה', d: 'רואים מה בתוך היעד ומה בחריגה. חשמל, מים וארנונה נבדקים על חודשיים.', i: fi('<circle cx="22" cy="22" r="10"/><circle cx="22" cy="22" r="3" fill="#141413"/>') },
+  { t: 'כמה נשאר לחיסכון', d: 'נכנס פחות יצא, כשהעברות לחיסכון ובין החשבונות של הבית לא נספרות כהוצאה.', i: fi('<path d="M13 31V22M19 31V17M25 31V20M31 31V13"/>') },
+  { t: 'מותאמת לפגישה החודשית', d: 'סיכום אחד ברור, עם ממוצע לצד כל יעד, כדי לשבת ביחד ולהחליט.', i: fi('<circle cx="16" cy="18" r="4"/><circle cx="28" cy="18" r="4"/><path d="M10 31c1-4 4-6 6-6s5 2 6 6M22 31c1-4 4-6 6-6s5 2 6 6"/>') },
+];
+$('#feat').innerHTML = feats.map(f => `<div>${f.i}<h3>${f.t}</h3><p>${f.d}</p></div>`).join('');
+
+const needs = [
+  { id: 'need-pc', t: 'מחשב', s: 'Windows או Mac.' },
+  { id: 'need-claude', t: 'אפליקציית Claude למחשב', s: 'עם מנוי בתשלום שכולל את Claude Code.' },
+  { id: 'need-google', t: 'חשבון Google', s: 'בשביל הגיבוי המוצפן ב-Google Drive.' },
+  { id: 'need-files', t: 'קובץ פירוט של חודש אחד', s: 'מכל בנק וחברת אשראי. אקסל אם אפשר, אחרת PDF.' },
+  { id: 'need-time', t: 'שעה פנויה', s: 'לשיחת ההתאמה ולחיבור הדרייב, אפשר גם ביחד.' },
+];
+$('#checks').innerHTML = needs.map(n => `<label for="${n.id}"><input type="checkbox" id="${n.id}"><span><b>${n.t}</b><small>${n.s}</small></span></label>`).join('');
+function readyMsg() {
+  const done = needs.filter(n => $('#' + n.id).checked).length;
+  $('#ready-msg').textContent = done === needs.length ? '✓ הכול מוכן. ברגע שההורדה תיפתח, אפשר להתחיל.' : done ? `${done} מתוך ${needs.length} מוכנים.` : '';
+}
+$('#checks').addEventListener('change', readyMsg);
+$('#dl').addEventListener('click', e => { if ($('#dl').getAttribute('aria-disabled') === 'true') e.preventDefault(); });
+{
+  const items = [...document.querySelectorAll('#loop .ln')];
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (still || !('IntersectionObserver' in window)) items.forEach(li => li.classList.add('in'));
+  else {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { items.forEach((li, i) => setTimeout(() => li.classList.add('in'), i * 260)); io.disconnect(); } }), { threshold: .2 });
+    io.observe($('#loop'));
+  }
+}
+
+const faqs = [
+  ['כמה זה עולה?', 'האפליקציה חינמית. כדי ש-Claude יתאים אותה צריך מנוי Claude בתשלום שכולל את Claude Code. אין שרת, אין דומיין ואין עלות חודשית נוספת.'],
+  ['מישהו חוץ מאיתנו רואה את הנתונים?', 'לא. אין שרת ואין חשבון משתמש באפליקציה. התנועות נשמרות במכשיר, והגיבוי בדרייב מוצפן בסיסמה שרק אתם יודעים, כך שגם Google לא יכולה לקרוא אותו.'],
+  ['הבנק שלנו לא ברשימה. מה עושים?', 'נותנים ל-Claude קובץ פירוט של חודש אחד מהבנק. הוא מוסיף לאפליקציה "קורא" לבנק הזה ובודק שהסכומים מתאימים לסה"כ שבקובץ.'],
+  ['אפשר שכל אחד בבית יתחבר עם חשבון גוגל משלו?', 'כן. שולחים לבן או בת הבית קישור הזמנה מתוך האפליקציה, למשל בוואטסאפ. הם פותחים אותו, מתחברים עם חשבון הגוגל שלהם ומקלידים את אותה סיסמה. בקישור אין נתונים ואין סיסמה, ואת הסיסמה מוסרים פנים אל פנים.'],
+  ['איך מוסיפים את האפליקציה לטלפון?', 'שולחים לעצמכם קישור הזמנה מהמחשב. בטלפון פותחים את כתובת האפליקציה ב-Safari (אייפון) או ב-Chrome (אנדרואיד), לא מתוך הוואטסאפ, ובוחרים "הוסף למסך הבית". באייפון האפליקציה נפתחת בפעם הראשונה ריקה, וזה תקין: מעתיקים את הקישור, סוגרים ופותחים אותה שוב, מדביקים בכרטיס "הנתונים כבר בדרייב?" ולוחצים "חיבור". מתחברים לגוגל, ואז מקלידים את הסיסמה של האפליקציה.'],
+  ['מה אם שוכחים את הסיסמה?', 'אי אפשר לשחזר את הגיבוי המוצפן, וזה בכוונה. את הקבצים מהבנק תמיד אפשר להעלות מחדש, ואת הקטגוריות והיעדים שומרים גם בקובץ ההגדרות.'],
+  ['מה אם משהו נשבר?', 'פותחים את Claude בתיקייה ומספרים לו מה קרה. הקבצים מהבנק נשארים אצלכם, ואפשר תמיד להעלות אותם מחדש.'],
+];
+$('#faqs').innerHTML = faqs.map(f => `<details class="faq"><summary>${f[0]}<span class="plus" aria-hidden="true">+</span></summary><p>${f[1]}</p></details>`).join('');
+
+const hot = window.claude?.hot;
+function start(d) {
+  d = d || {};
+  if (Number.isInteger(d.mi)) mi = d.mi; if (d.tab) tab = d.tab; if (d.cat) cat = d.cat; if (Number.isInteger(d.si) && steps[d.si]) si = d.si;
+  if (Array.isArray(d.rev)) d.rev.forEach((c, i) => { if (review[i]) review[i].c = c; });
+  (d.checks || []).forEach(id => { const el = document.getElementById(id); if (el) el.checked = true; });
+  drawApp(); drawSteps(); readyMsg();
+  if (Array.isArray(d.log) && d.log.length) { log = d.log; ci = d.ci || 0; drawChat(); if (log[log.length - 1].w === 'u' && script[ci]) claudeSays(); } else startChat();
+}
+hot?.snapshot?.(() => ({ mi, tab, cat, si, rev: review.map(r => r.c), checks: needs.filter(n => $('#' + n.id).checked).map(n => n.id), log, ci }));
+hot?.ready ? hot.ready(start) : start(hot?.data ?? {});
+}
+</script>
+<script src="../assets/proof.js"></script>
+</body>
+</html>

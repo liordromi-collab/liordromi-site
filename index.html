@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ליאור דרומי · מדריכים ל־Claude בעברית</title>
+<meta name="description" content="מדריכים בעברית לעבודה עם Claude, צעד אחרי צעד, מהשיחה הראשונה ועד כלים שעובדים בשבילך. בלי לתכנת.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/lp.css">
+<link rel="stylesheet" href="assets/home.css">
+</head>
+<body>
+<div class="prog" aria-hidden="true"></div>
+
+<!-- 1. פתיחה -->
+<section class="deep" id="top">
+<span class="blob" aria-hidden="true" style="width:520px;height:520px;top:-160px;right:-120px;background:#FFE3D3;opacity:.55"></span>
+<span class="blob" aria-hidden="true" style="width:460px;height:460px;bottom:-200px;left:10%;background:#B5533A;opacity:.5;animation-delay:-6s"></span>
+<div class="dots-bg" aria-hidden="true"></div>
+<header class="w top">
+<a class="brand" href="./"><span class="ring" style="width:40px;height:40px;box-sizing:border-box"><img src="assets/lp/lior-b.jpg" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center 20%;box-sizing:border-box"></span><span style="display:flex;flex-direction:column;line-height:1.2"><span style="font-size:19px;font-weight:700">ליאור דרומי</span><span class="mono" style="font-size:12px;color:rgba(20,20,19,.75)">@lior.dromi</span></span></a>
+<nav class="menu" aria-label="תפריט"><a href="#guides">המדריכים</a><a href="free/">בחינם</a><a href="consult/">פגישת ייעוץ</a><a href="#about">עליי</a></nav>
+</header>
+<div class="w" style="position:relative;padding:24px 24px 56px;display:flex;flex-wrap:wrap;gap:40px;align-items:center">
+<div style="flex:1 1 520px;min-width:0;display:flex;flex-direction:column;gap:24px">
+<span class="chip in"><i></i>מדריכים בעברית · Claude ו־AI לעצמאיות</span>
+<h1 style="margin:0;font-size:clamp(40px,6.2vw,86px);line-height:1.05;font-weight:700;letter-spacing:-.01em"><span class="wr"><span><span class="shine">Claude יכול</span></span></span><br><span class="wr"><span style="animation-delay:.15s"><span class="shine">לעבוד בשבילך.</span></span></span><br><span class="wr"><span style="animation-delay:.3s"><span class="shine">אני אראה לך איך.</span></span></span></h1>
+<p class="in" style="margin:0;max-width:560px;font-size:20px;line-height:1.7;color:rgba(20,20,19,.85);animation-delay:.4s">מדריכים בעברית, צעד אחרי צעד, מהשיחה הראשונה ועד אפליקציה משלך. גם אם אף פעם לא פתחת את Claude.</p>
+<div class="in" style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;animation-delay:.55s">
+<a class="cta" href="#guides">בואי נבחר לך מדריך<span aria-hidden="true">←</span></a>
+<a class="btn-l" href="free/">להתחיל בחינם</a>
+</div>
+</div>
+<div class="in" style="flex:1 1 400px;min-width:0;position:relative;display:flex;justify-content:center;animation-delay:.25s">
+<div style="position:relative;width:min(380px,86%);aspect-ratio:4/5;border-radius:36px;overflow:hidden;border:8px solid #FAF9F5;box-shadow:0 50px 110px rgba(80,25,10,.45)">
+<img src="assets/img/lior-hero.jpg" alt="ליאור דרומי מחייכת" style="width:100%;height:100%;object-fit:cover;object-position:center 15%">
+</div>
+<div class="note hidesm" style="top:8%;left:0"><i>✓</i><span>פתחתי חשבון ב־Claude<small>השיחה הראשונה שלך</small></span></div>
+<div class="note hidesm" style="top:44%;left:-14px"><i>✓</i><span>הקרוסלה מוכנה<small>כתובה בקול שלך</small></span></div>
+<div class="note hidesm" style="bottom:8%;left:4%"><i>✓</i><span>האפליקציה מוכנה<small>בנית אותה בלי לתכנת</small></span></div>
+</div>
+</div>
+<div style="position:relative;border-top:1px solid rgba(20,20,19,.15);background:rgba(250,249,245,.12)">
+<div class="w" style="padding:22px 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;text-align:center">
+<div style="display:flex;flex-direction:column;gap:2px"><span class="shine" style="font-size:36px;font-weight:700;align-self:center" data-count="guides">0</span><span style="font-size:14px;color:rgba(20,20,19,.8)">מדריכים באתר</span></div>
+<div style="display:flex;flex-direction:column;gap:2px"><span class="shine" style="font-size:36px;font-weight:700;align-self:center" data-count="free">0</span><span style="font-size:14px;color:rgba(20,20,19,.8)">מהם בחינם</span></div>
+<div style="display:flex;flex-direction:column;gap:2px"><span class="shine" style="font-size:36px;font-weight:700;align-self:center">0</span><span style="font-size:14px;color:rgba(20,20,19,.8)">שורות קוד שתצטרכי לכתוב</span></div>
+</div>
+</div>
+</section>
+
+<!-- 2. פס רץ -->
+<div aria-hidden="true" style="background:#141413;padding:16px 0;overflow:hidden">
+<div class="ticker" id="ticker" style="gap:14px;white-space:nowrap;font-size:17px"></div>
+</div>
+
+<!-- 3. יום אחד שלי -->
+<section style="background:#FAF9F5;padding:110px 24px">
+<div style="max-width:1150px;margin:0 auto;display:flex;flex-wrap:wrap;gap:48px;align-items:center">
+<div class="rv" style="flex:1 1 380px;display:flex;flex-direction:column;gap:18px">
+<span class="kick" style="align-self:flex-start">אצלי זה כבר ככה</span>
+<h2 style="margin:0;font-size:clamp(34px,4.2vw,54px);line-height:1.15;font-weight:700">יום רגיל שלי,<br>עם Claude ועם <span class="mark-peach">שוקו</span></h2>
+<p style="margin:0;font-size:19px;line-height:1.7;color:#5E5D59">שוקו זה העוזר שלי במיוז. כן, בחרתי לו את השם. ו־Claude כבר מכיר את העסק שלי כל כך טוב, שאני לא צריכה להסביר לו כלום.</p>
+<p style="margin:0;font-size:19px;line-height:1.7;font-weight:700">שום דבר מזה לא דרש לתכנת. רק ללמד אותם מי אני.</p>
+</div>
+<div style="flex:1 1 440px;min-width:0">
+<div class="win tilt" aria-label="יום לדוגמה בשיחות" id="day">
+<div class="win-h"><i></i>היום שלי<span class="mono" style="margin-inline-start:auto;font-size:12px;color:#5E5D59;font-weight:400">08:30–21:00</span></div>
+<div class="win-b">
+<p class="tm seq">08:30 · שוקו</p>
+<p class="u seq">מה עוד לא צילמתי לפי תכנית ההשקה?</p>
+<p class="c seq">חסרים לך שני רילס וסטורי אחד. לקבוע לך תזכורת לערב?</p>
+<p class="tm seq">11:00 · Claude</p>
+<p class="u seq">תכין לי קרוסלה על המדריך החדש</p>
+<p class="c ok seq">✓ מוכנה. בקול שלך ובצבעים שלך.</p>
+<p class="tm seq">21:00 · שוקו</p>
+<p class="c seq">תזכורת: לבדוק את האוטומציה ולהעלות את הקרוסלה.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 4. כאב אחד -->
+<section style="background:#FFFFFF;padding:120px 24px">
+<div style="max-width:1000px;margin:0 auto;display:flex;flex-direction:column;gap:44px;align-items:center">
+<h2 class="h2 rv">"תכתוב את זה<br><span class="mark-red">יותר כמוני</span>"</h2>
+<p class="sub rv" style="margin-top:-20px">כמה פעמים כבר כתבת לו את המשפט הזה?</p>
+<div style="width:100%;max-width:480px;display:flex;flex-direction:column;gap:12px" id="loop">
+<div class="ln" style="background:#FAF9F5;border-radius:18px;padding:14px 18px;display:flex;align-items:center;gap:14px;font-size:18px;font-weight:500;align-self:flex-start"><span style="flex:none;width:36px;height:36px;border-radius:99px;background:#D97757;display:grid;place-items:center;font-weight:700">C</span>הוא כותב…</div>
+<div class="ln" style="background:#FCEDEB;border-radius:18px;padding:14px 18px;display:flex;align-items:center;gap:14px;font-size:18px;font-weight:500;align-self:flex-end"><span style="flex:none;width:36px;height:36px;border-radius:99px;background:#C8372D;color:#FFF;display:grid;place-items:center;font-weight:700">✕</span>את מוחקת…</div>
+<div class="ln" style="background:#FAF9F5;border-radius:18px;padding:14px 18px;display:flex;align-items:center;gap:14px;font-size:18px;font-weight:500;align-self:flex-start"><span style="flex:none;width:36px;height:36px;border-radius:99px;background:#D97757;display:grid;place-items:center;font-weight:700">C</span>הוא כותב שוב…</div>
+<div class="ln" style="background:#FCEDEB;border-radius:18px;padding:14px 18px;display:flex;align-items:center;gap:14px;font-size:18px;font-weight:500;align-self:flex-end"><span style="flex:none;width:36px;height:36px;border-radius:99px;background:#C8372D;color:#FFF;display:grid;place-items:center;font-weight:700">✕</span>ואת כבר כותבת לבד.</div>
+</div>
+</div>
+</section>
+
+<!-- 5. השינוי -->
+<section class="deep" style="padding:120px 24px">
+<span class="blob" aria-hidden="true" style="width:520px;height:520px;top:-120px;left:-140px;background:#FFE3D3;opacity:.45"></span>
+<div class="dots-bg" aria-hidden="true"></div>
+<div style="position:relative;max-width:980px;margin:0 auto;text-align:center;display:flex;flex-direction:column;gap:26px">
+<p class="rv" style="margin:0;font-size:clamp(30px,4.4vw,58px);line-height:1.2;font-weight:700">הבעיה היא לא שאת לא מבינה ב־Claude.</p>
+<p class="rv" style="margin:0;font-size:clamp(30px,4.4vw,58px);line-height:1.2;font-weight:700"><span class="shine">הבעיה היא שהוא לא מכיר אותך.</span></p>
+<p class="rv" style="margin:0 auto;max-width:620px;font-size:20px;line-height:1.7;color:rgba(20,20,19,.85)">וזה בדיוק מה שהמדריכים כאן עושים: מלמדים אותו מי את, ומלמדים אותך מה לבקש ממנו.</p>
+</div>
+</section>
+
+<!-- 6. המדריכים -->
+<section style="background:#FAF9F5;padding:110px 24px" id="guides">
+<div style="max-width:1240px;margin:0 auto;display:flex;flex-direction:column;gap:56px">
+<div class="rv" style="display:flex;flex-direction:column;gap:14px;align-items:center"><span class="kick">איפה כדאי לך להתחיל</span><h2 class="h2">כל המדריכים, בשלושה שלבים</h2><p class="sub">לא צריך לעבור את כולם. תתחילי מהשלב שבו את נמצאת היום.</p></div>
+<div id="levels" style="display:flex;flex-direction:column;gap:56px"></div>
+</div>
+</section>
+
+<!-- 7. פגישת ייעוץ -->
+<section class="deep" style="padding:100px 24px">
+<span class="blob" aria-hidden="true" style="width:460px;height:460px;bottom:-160px;right:5%;background:#B5533A;opacity:.5"></span>
+<div class="dots-bg" aria-hidden="true"></div>
+<div class="tilt" style="position:relative;max-width:1000px;margin:0 auto;background:#FAF9F5;border-radius:30px;padding:clamp(26px,4vw,48px);box-shadow:0 50px 100px rgba(80,25,10,.35);display:flex;flex-wrap:wrap;gap:30px;align-items:center">
+<div style="flex:1 1 380px;display:flex;flex-direction:column;gap:14px">
+<span class="kick" style="align-self:flex-start">פגישת ייעוץ אישית</span>
+<h2 style="margin:0;font-size:clamp(30px,3.6vw,46px);line-height:1.15;font-weight:700">יש לך רעיון למה Claude יכול לעשות בעסק שלך. <span class="mark-peach">רק לא ברור לך איך.</span></h2>
+<p style="margin:0;font-size:18px;line-height:1.7;color:#5E5D59">שעה אחת איתי, בזום או פנים אל פנים, רק על העסק שלך. יוצאות עם תשובות ועם כיוון ברור.</p>
+</div>
+<a class="cta-t" href="consult/">לפרטים על הפגישה<span aria-hidden="true">←</span></a>
+</div>
+</section>
+
+<!-- 8. המלצות -->
+<section style="background:#FAF9F5;padding:110px 24px">
+<div style="max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:30px;text-align:center">
+<h2 class="h2 rv">מה כתבו לי</h2>
+<div data-proof></div>
+</div>
+</section>
+
+<!-- 9. עליי -->
+<section class="deep" style="padding:120px 24px" id="about">
+<span class="blob" aria-hidden="true" style="width:520px;height:520px;top:10%;right:-160px;background:#FFE3D3;opacity:.45"></span>
+<div class="dots-bg" aria-hidden="true"></div>
+<div style="position:relative;max-width:1000px;margin:0 auto">
+<div class="tilt" style="background:#FFFFFF;border-radius:30px;padding:clamp(24px,4vw,44px);box-shadow:0 50px 100px rgba(80,25,10,.35);display:flex;flex-direction:column;gap:22px">
+<div style="display:flex;flex-wrap:wrap;gap:28px;align-items:center">
+<span class="ring" style="flex:none;width:150px;height:150px;box-sizing:border-box;padding:4px"><img src="assets/img/lior-about.jpg" alt="ליאור דרומי" style="width:100%;height:100%;object-fit:cover;object-position:center 15%;box-sizing:border-box;border-width:4px"></span>
+<div style="flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:6px">
+<span class="mono" style="font-size:18px;font-weight:500">lior.dromi</span>
+<h2 style="margin:0;font-size:clamp(28px,3.4vw,42px);line-height:1.15;font-weight:700">אני ליאור דרומי, וזה מה ש־Claude עושה אצלי</h2>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:14px;font-size:18px;line-height:1.75">
+<p style="margin:0">Claude בונה איתי את המדריכים ואת התכנים, ומכיר את העסק שלי כל כך טוב שכבר לא צריך להסביר לו כלום. זה שחרר לי שעות של עריכה ועיצוב כל שבוע.</p>
+<p style="margin:0">אחרי שראיתי כמה זה שינה לי את העסק, הבנתי שאני לא רוצה לשמור את זה רק לעצמי.</p>
+<p class="hand" style="margin:6px 0 0;font-size:34px;line-height:1.25;color:#B5533A">ומה את היית עושה עם כמה שעות פנויות בשבוע?</p>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center">
+<a class="cta-t" href="#guides">בואי נתחיל<span aria-hidden="true">←</span></a>
+<a class="btn-l" href="https://www.instagram.com/lior.dromi/" target="_blank" rel="noopener">באינסטגרם: <span class="mono">@lior.dromi</span></a>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 10. סיום -->
+<section class="deep" style="padding:130px 24px;text-align:center;background:linear-gradient(170deg,#C95F3B,#D97757 50%,#CF6A47)">
+<div class="rays" aria-hidden="true"></div>
+<div class="dots-bg" aria-hidden="true"></div>
+<div style="position:relative;max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:24px;align-items:center">
+<h2 style="margin:0;font-size:clamp(38px,5.4vw,74px);line-height:1.1;font-weight:700"><span class="shine">הפוסט הבא שלך</span><br><span class="shine">יכול להישמע כמוך.</span></h2>
+<p style="margin:0;max-width:600px;font-size:20px;line-height:1.7;color:rgba(20,20,19,.85)">לא בטוחה מאיפה? המדריך החינמי לוקח עשר דקות, ובסופו תדעי לבקש מ־Claude דברים כך שהתשובה תהיה שימושית.</p>
+<a class="cta" href="free/#claude">להתחיל מהמדריך החינמי<span aria-hidden="true">←</span></a>
+</div>
+</section>
+
+<footer class="site">
+<div class="w" style="display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap;align-items:center;font-size:15px">
+<span>ליאור דרומי · מדריכים לעבודה עם Claude</span>
+<span><a href="free/">המדריכים החינמיים</a> · <a href="consult/">פגישת ייעוץ</a> · <a href="#top">חזרה למעלה</a></span>
+</div>
+</footer>
+
+<script src="assets/guides.js"></script>
+<script src="assets/proof.js"></script>
+<script>
+{
+  renderGuides(document.getElementById('levels'));
+  const fast = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // פס רץ (פעמיים, כדי שהלולאה תהיה רציפה)
+  const words = ['Claude בעברית', 'בלי לתכנת', 'עוזר שמכיר אותך', 'אוטומציות לעסק', 'מיוז של מטא', 'אפליקציות לבית', 'צעד אחרי צעד', 'בלשון נקבה'];
+  const chip = (w, i) => i % 4 === 3
+    ? `<span style="display:inline-flex;align-items:center;background:#24804E;color:#FFF;border-radius:999px;padding:8px 16px;font-weight:700">✓ ${w}</span>`
+    : `<span style="display:inline-flex;align-items:center;gap:8px;background:#2A2A28;color:#FAF9F5;border-radius:999px;padding:8px 16px"><span style="width:8px;height:8px;border-radius:99px;background:#D97757"></span>${w}</span>`;
+  document.getElementById('ticker').innerHTML = [...words, ...words].map(chip).join('');
+
+  // מספרים רצים, נספרים מרשימת המדריכים
+  const targets = { guides: GUIDES.length, free: GUIDES.filter(g => g.status === 'free').length };
+  document.querySelectorAll('[data-count]').forEach(el => {
+    const to = targets[el.dataset.count];
+    if (fast) { el.textContent = to; return; }
+    const t0 = performance.now() + 700, dur = 1200;
+    const step = now => { const p = Math.max(0, Math.min((now - t0) / dur, 1)); el.textContent = Math.round((1 - (1 - p) ** 3) * to); if (p < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  });
+
+  // כרטיסים, שיחה ולולאה שנכנסים בגלילה
+  const show = (els, gap) => els.forEach((el, i) => setTimeout(() => el.classList.add(el.classList.contains('seq') ? 'on' : 'in'), fast ? 0 : i * gap));
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    io.unobserve(e.target);
+    if (e.target.id === 'day') show([...e.target.querySelectorAll('.seq')], 420);
+    else if (e.target.id === 'loop') show([...e.target.querySelectorAll('.ln')], 300);
+    else e.target.classList.add('in');
+  }), { threshold: .15 });
+  ['day', 'loop'].forEach(id => io.observe(document.getElementById(id)));
+  document.querySelectorAll('.reveal').forEach((el, k) => { el.style.transitionDelay = (k % 3 * 90) + 'ms'; io.observe(el); });
+
+  // כרטיס המדריך: פס דפדפן קטן עם הכתובת
+  document.querySelectorAll('.card').forEach(c => {
+    const href = c.getAttribute('href') || '';
+    c.querySelector('.pic').insertAdjacentHTML('afterbegin', `<div aria-hidden="true" style="position:absolute;top:0;left:0;right:0;height:30px;background:rgba(255,255,255,.55);display:flex;align-items:center;gap:6px;padding:0 12px;direction:ltr"><i style="width:8px;height:8px;border-radius:9px;background:#C8372D"></i><i style="width:8px;height:8px;border-radius:9px;background:#D97757"></i><i style="width:8px;height:8px;border-radius:9px;background:#24804E"></i><span class="mono" style="font-size:11px;color:#5E5D59;margin-left:8px">liordromi.co.il/${href.replace(/#.*/, '')}</span></div>`);
+    c.querySelector('.pic').style.paddingTop = '44px';
+  });
+  document.querySelectorAll('.tag').forEach(t => t.style.top = '40px');
+
+  // קפיצה לשלב: מדגישים אותו לרגע
+  document.querySelectorAll('[href^="#level-"]').forEach(a => a.addEventListener('click', () => {
+    const lv = document.querySelector(a.getAttribute('href')); if (!lv) return;
+    lv.classList.remove('flash'); void lv.offsetWidth; lv.classList.add('flash');
+    setTimeout(() => lv.classList.remove('flash'), 1800);
+  }));
+}
+</script>
+</body>
+</html>
