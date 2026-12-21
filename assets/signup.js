@@ -44,8 +44,11 @@
         msg.className = 'su-msg err'; msg.textContent = 'משהו לא עבד בשליחה. אפשר לנסות שוב בעוד רגע.';
       };
       try {
-        await fetch(action + '?isAjax=1', { method: 'POST', body: data, mode: 'no-cors' });
-        done();
+        const r = await fetch(action + '?isAjax=1', { method: 'POST', body: data });
+        let j = {}; try { j = await r.json(); } catch (e) {}
+        if (r.ok && j.success !== false) done();
+        else if (j.errors && j.errors.EMAIL) { btn.disabled = false; btn.textContent = box.dataset.button || 'עדכנו אותי'; msg.className = 'su-msg err'; msg.textContent = 'נראה שחסר משהו בכתובת המייל. אפשר לבדוק שוב?'; }
+        else fail();
       } catch (err) {
         /* דרך שנייה: שליחה רגילה של טופס לתוך מסגרת נסתרת */
         try {
