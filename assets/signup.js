@@ -38,7 +38,7 @@
       btn.disabled = true; btn.textContent = 'שולחת…';
       const action = box.dataset.action || ACTION;
       const data = new FormData(f); data.set('EMAIL', em.value.trim()); data.append('locale', 'he'); data.append('html_type', 'simple');
-      const done = () => { box.innerHTML = `<div class="su-done" role="status"><i>✓</i>נרשמת! אשלח לך מייל כשיש משהו חדש.</div>`; };
+      const done = () => { box.innerHTML = `<div class="su-done" role="status"><i>✓</i>${box.dataset.done || 'נרשמת! אשלח לך מייל כשיש משהו חדש.'}</div>`; };
       const fail = () => {
         btn.disabled = false; btn.textContent = box.dataset.button || 'עדכנו אותי';
         msg.className = 'su-msg err'; msg.textContent = 'משהו לא עבד בשליחה. אפשר לנסות שוב בעוד רגע.';
