@@ -1,5 +1,6 @@
 /* טופס הרשמה לעדכונים (Brevo, הרשימה "Your first list").
-   כל מקום בעמוד עם data-signup הופך לטופס. data-signup="dark" לרקע כתום. */
+   כל מקום בעמוד עם data-signup הופך לטופס. data-signup="dark" לרקע כתום.
+   data-action="..." שולח לטופס Brevo אחר (רשימה נפרדת לכל עמוד). */
 (function () {
   const ACTION = 'https://1e0ae76a.sibforms.com/serve/MUIFALeSWKMNwMl_ZfY-BOv-A1rawi0T0eZsXbnUcbpdMrF9HC6ajZ4sGNsxubXnXLRtO9JsDK1k9hVhoXSkPscUXaQFjxnu4axn2I_eJ2W29DErjGTSWhlzQU7hO9l5rwg62S4896yvv_Dewf4GN851AxMT1AZGpveAjYZkKL7HxuzuLOR0pZe_wfCoDNW3CuZoJWYxflDQXHoqqg==';
   const css = `
@@ -35,6 +36,7 @@
       msg.className = 'su-msg'; msg.textContent = '';
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em.value.trim())) { msg.className = 'su-msg err'; msg.textContent = 'נראה שחסר משהו בכתובת המייל. אפשר לבדוק שוב?'; em.focus(); return; }
       btn.disabled = true; btn.textContent = 'שולחת…';
+      const action = box.dataset.action || ACTION;
       const data = new FormData(f); data.set('EMAIL', em.value.trim()); data.append('locale', 'he'); data.append('html_type', 'simple');
       const done = () => { box.innerHTML = `<div class="su-done" role="status"><i>✓</i>נרשמת! אשלח לך מייל כשיש משהו חדש.</div>`; };
       const fail = () => {
@@ -42,14 +44,14 @@
         msg.className = 'su-msg err'; msg.textContent = 'משהו לא עבד בשליחה. אפשר לנסות שוב בעוד רגע.';
       };
       try {
-        await fetch(ACTION + '?isAjax=1', { method: 'POST', body: data, mode: 'no-cors' });
+        await fetch(action + '?isAjax=1', { method: 'POST', body: data, mode: 'no-cors' });
         done();
       } catch (err) {
         /* דרך שנייה: שליחה רגילה של טופס לתוך מסגרת נסתרת */
         try {
           const name = 'su-frame-' + n + '-' + Date.now();
           const fr = document.createElement('iframe'); fr.name = name; fr.hidden = true; fr.setAttribute('aria-hidden', 'true');
-          const pf = document.createElement('form'); pf.method = 'POST'; pf.action = ACTION; pf.target = name; pf.hidden = true;
+          const pf = document.createElement('form'); pf.method = 'POST'; pf.action = action; pf.target = name; pf.hidden = true;
           for (const [k, v] of data.entries()) { const i = document.createElement('input'); i.type = 'hidden'; i.name = k; i.value = v; pf.append(i); }
           let settled = false;
           const t = setTimeout(() => { if (!settled) { settled = true; fail(); } }, 8000);
