@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- מנעול: הדף יכול לדבר רק עם הכתובת שלו עצמו (כדי להתעדכן), ולא עם שום אתר אחר. -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self' https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.gstatic.com https://*.googleusercontent.com; frame-src https://docs.google.com https://drive.google.com; connect-src 'self' https://www.googleapis.com https://content.googleapis.com; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>התקציב של הבית</title>
+  <link rel="stylesheet" href="style.css?v=16">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="תקציב">
+  <meta name="theme-color" content="#D97757">
+</head>
+<body>
+  <div id="load-warning" style="background:#fff3cd;border:1px solid #e0c36a;padding:12px;margin:12px;border-radius:8px;font-size:16px">
+    <strong>האפליקציה לא נטענה עד הסוף.</strong><br>
+    כנראה שהקובץ נפתח ישר מתוך הזיפ. צריך קודם לחלץ את כל התיקייה:
+    לחיצה ימנית על קובץ הזיפ ← "חלץ הכול" (Extract All), ואז לפתוח את index.html מתוך התיקייה שנוצרה.
+  </div>
+
+  <header class="topbar">
+    <div>
+      <h1 id="household-name">התקציב של הבית</h1>
+      <p class="privacy">🔒 הכול נשאר במכשיר הזה</p>
+    </div>
+    <div class="top-actions">
+      <button id="sync-btn" class="icon-btn" type="button" title="סנכרון עם גוגל דרייב" aria-label="סנכרון עם גוגל דרייב" hidden>☁</button>
+      <button id="open-settings" class="icon-btn" type="button" title="הגדרות" aria-label="הגדרות">⚙</button>
+      <label class="upload-btn" for="file-input">＋ העלאת קבצים</label>
+    </div>
+    <input id="file-input" type="file" multiple accept=".xls,.xlsx,.csv,.pdf,.html,.htm,.json,application/json,text/plain,application/vnd.ms-excel,application/pdf">
+  </header>
+
+  <main id="drop-zone">
+    <div id="import-status" class="import-status" hidden></div>
+    <div id="toast" class="toast" hidden></div>
+
+    <section id="settings-panel" class="card settings" hidden>
+      <div class="panel-head">
+        <h2>הגדרות הבית</h2>
+        <button id="close-settings" class="link-btn" type="button">סגירה</button>
+      </div>
+      <p class="hint">ההגדרות נשמרות במכשיר הזה. הן לא חלק מהקוד. אם מחברים את הדרייב, הן נשמרות שם מוצפנות יחד עם הנתונים.</p>
+      <label class="field">שם הבית
+        <input id="set-name" type="text" maxlength="60">
+      </label>
+      <label class="field">בני הבית (מופרדים בפסיק)
+        <input id="set-members" type="text" maxlength="200" placeholder="למשל: דנה, יוסי">
+      </label>
+      <h3>יעד חודשי לכל קטגוריה (₪)</h3>
+      <div id="set-targets" class="targets-edit"></div>
+      <h3>חשבונות וכרטיסים</h3>
+      <p class="hint">חשבון או כרטיס חדש נוסף לבד בפעם הראשונה שמעלים קובץ שלו. כאן אפשר לתת לו שם ולבחור של מי הוא.</p>
+      <div id="set-accounts" class="accounts-edit"></div>
+      <h3 id="drive-title">גיבוי וסנכרון בגוגל דרייב</h3>
+      <p class="hint">הנתונים נשמרים בדרייב שלכם כקובץ אחד מוצפן בסיסמה שרק אתם יודעים. כך אפשר לראות אותם גם בטלפון. האפליקציה רואה בדרייב רק את הקובץ שהיא עצמה יצרה.</p>
+      <label class="field">Google Client ID (מההגדרה החד-פעמית בגוגל)
+        <input id="set-client-id" type="text" dir="ltr" placeholder="....apps.googleusercontent.com או קישור הזמנה" autocomplete="off" spellcheck="false">
+      </label>
+      <details class="google-extra">
+        <summary>בני בית עם חשבון גוגל נפרד</summary>
+        <label class="field">API key (לחלון הבחירה של גוגל)
+          <input id="set-api-key" type="text" dir="ltr" autocomplete="off" spellcheck="false">
+        </label>
+        <label class="field">Project number
+          <input id="set-app-id" type="text" dir="ltr" inputmode="numeric" autocomplete="off">
+        </label>
+      </details>
+      <div id="vault-choice" class="vault-pass" hidden>
+        <p>בדרייב של החשבון הזה עוד אין נתונים של האפליקציה. מה נכון?</p>
+        <div class="settings-actions">
+          <button id="choice-new" class="primary-btn" type="button">זה המכשיר הראשון: ליצור קובץ חדש</button>
+          <button id="choice-shared" class="secondary-btn" type="button">שיתפו איתי את הקובץ: לבחור אותו</button>
+        </div>
+      </div>
+      <div id="vault-pass" class="vault-pass" hidden>
+        <p id="vault-pass-msg"></p>
+        <label class="field">סיסמה
+          <input id="vault-password" type="password" autocomplete="new-password">
+        </label>
+        <label class="field" id="vault-confirm-wrap">שוב, לאימות
+          <input id="vault-password2" type="password" autocomplete="new-password">
+        </label>
+        <label class="check"><input id="vault-remember" type="checkbox" checked> לזכור במכשיר הזה (לא צריך להקליד בכל פעם)</label>
+        <button id="vault-ok" class="primary-btn" type="button">המשך</button>
+      </div>
+      <div class="settings-actions">
+        <button id="drive-sync" class="secondary-btn" type="button">התחברות וסנכרון</button>
+        <button id="drive-share" class="secondary-btn" type="button" hidden>שיתוף עם בן/בת הבית</button>
+        <button id="drive-forget" class="link-btn" type="button">ניתוק המכשיר הזה</button>
+      </div>
+      <div id="share-box" class="vault-pass" hidden>
+        <p>למי לשתף? גוגל ישלח לו/ה מייל עם הקובץ. הסיסמה לא נשלחת: אותה מוסרים בעל פה.</p>
+        <label class="field">כתובת ג'ימייל
+          <input id="share-email" type="email" dir="ltr" autocomplete="off">
+        </label>
+        <label class="field" id="share-key-wrap" hidden>API key (מגוגל, פעם אחת בלבד)
+          <input id="share-api-key" type="text" dir="ltr" autocomplete="off" spellcheck="false">
+        </label>
+        <button id="share-ok" class="primary-btn" type="button">שיתוף</button>
+      </div>
+      <div id="invite-box" class="vault-pass" hidden>
+        <p id="invite-text"></p>
+        <div class="settings-actions">
+          <a id="invite-whatsapp" class="primary-btn" target="_blank" rel="noopener">שליחה בוואטסאפ</a>
+          <button id="invite-copy" class="secondary-btn" type="button">העתקת הקישור</button>
+        </div>
+      </div>
+      <p id="drive-msg" class="hint"></p>
+      <div class="settings-actions">
+        <button id="save-settings" class="primary-btn" type="button">שמירה</button>
+        <button id="export-settings" class="secondary-btn" type="button">שמירת ההגדרות לקובץ</button>
+        <label class="secondary-btn" for="settings-file">טעינת קובץ הגדרות</label>
+        <input id="settings-file" type="file">
+      </div>
+      <p id="settings-msg" class="hint"></p>
+    </section>
+
+    <section id="join-card" class="card welcome" hidden>
+      <h2>הוזמנתם לתקציב של הבית</h2>
+      <p>לוחצים "התחברות", בוחרים את חשבון הגוגל שלכם, בוחרים את הקובץ שמופיע, ומקלידים את הסיסמה שקיבלתם בעל פה.</p>
+      <button id="join-go" class="primary-btn" type="button">התחברות</button>
+    </section>
+
+    <section id="welcome" class="card welcome">
+      <h2>ברוכים הבאים</h2>
+      <p>גררו לכאן קבצים מהבנק ומחברות האשראי, או לחצו על "העלאת קבצים".</p>
+      <p class="hint">אפשר כמה קבצים ביחד, אקסל או PDF. אותו קובץ פעמיים לא ייספר פעמיים.</p>
+      <div class="paste-invite">
+        <p><strong>הנתונים כבר בדרייב?</strong> הדביקו כאן את קישור ההזמנה (מהוואטסאפ) ולחצו "חיבור".</p>
+        <input id="paste-invite" type="url" dir="ltr" placeholder="https://…#join=…" autocomplete="off">
+        <button id="paste-invite-go" class="primary-btn" type="button">חיבור</button>
+        <p id="paste-invite-msg" class="hint"></p>
+      </div>
+    </section>
+
+    <div id="dashboard" hidden>
+      <nav class="month-nav">
+        <button id="prev-month" type="button" aria-label="החודש הקודם"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="month-title">
+          <span id="month-label"></span>
+          <span id="month-coverage" class="hint"></span>
+        </div>
+        <button id="next-month" type="button" aria-label="החודש הבא"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </nav>
+
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-tab="summary" role="tab">סיכום חודשי</button>
+        <button class="tab" data-tab="categories" role="tab">לפי קטגוריה</button>
+        <button class="tab" data-tab="transactions" role="tab">תנועות</button>
+        <button class="tab" data-tab="review" role="tab">לבדיקה <span id="review-count" class="badge"></span></button>
+      </div>
+
+      <!-- סיכום חודשי -->
+      <div class="tab-panel" data-panel="summary">
+        <section class="hero card">
+          <div class="hero-main">
+            <span class="tile-label">נותר לחיסכון החודש</span>
+            <span id="hero-left" class="hero-value"></span>
+            <span class="hint">הכנסות פחות הוצאות. העברות לחיסכון לא נספרות כהוצאה.</span>
+          </div>
+          <div class="hero-side">
+            <div><span class="tile-label">הכנסות</span><span id="hero-in" class="tile-value in"></span></div>
+            <div><span class="tile-label">הוצאות</span><span id="hero-out" class="tile-value"></span></div>
+            <div><span class="tile-label">הועבר לחיסכון</span><span id="hero-saved" class="tile-value"></span></div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>הוצאות מול יעד</h2>
+          <p class="hint" id="avg-note"></p>
+          <div class="table-wrap">
+            <table class="goals">
+              <thead><tr>
+                <th>קטגוריה</th><th class="num">יעד</th><th class="num">החודש</th><th class="num">ממוצע</th><th class="num">פער מהיעד</th><th class="bar-col">מצב</th>
+              </tr></thead>
+              <tbody id="goals-body"></tbody>
+              <tfoot id="goals-foot"></tfoot>
+            </table>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>הכנסות</h2>
+          <div class="table-wrap">
+            <table class="goals">
+              <thead><tr><th>סוג</th><th class="num">החודש</th><th class="num">ממוצע</th></tr></thead>
+              <tbody id="income-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card" id="settle-card">
+          <details>
+            <summary id="settle-summary"></summary>
+            <ul id="settle-list" class="settle-list"></ul>
+          </details>
+        </section>
+      </div>
+
+      <!-- לפי קטגוריה -->
+      <div class="tab-panel" data-panel="categories" hidden>
+        <section class="card">
+          <label class="field inline">קטגוריה <select id="cat-select"></select></label>
+          <p id="cat-desc" class="hint"></p>
+          <div id="cat-chart" class="vbars"></div>
+          <p class="hint">הקו המקווקו הוא היעד החודשי. לחיצה על עמודה עוברת לחודש שלה.</p>
+        </section>
+        <section class="card">
+          <h2 id="cat-tx-title"></h2>
+          <p id="cat-tx-note" class="hint"></p>
+          <div class="table-wrap"><table><tbody id="cat-tx"></tbody></table></div>
+        </section>
+      </div>
+
+      <!-- תנועות -->
+      <div class="tab-panel" data-panel="transactions" hidden>
+        <section class="card">
+          <div class="filters">
+            <label>חשבון <select id="account-select"></select></label>
+            <label>קטגוריה <select id="tx-cat-filter"></select></label>
+          </div>
+          <div class="table-wrap">
+            <table id="tx-table">
+              <thead><tr><th>תאריך</th><th>בית עסק / תיאור</th><th class="num">סכום</th><th>קטגוריה</th><th>חשבון</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <p class="hint">משנים קטגוריה ברשימה, והאפליקציה זוכרת את זה לפעם הבאה.</p>
+        </section>
+      </div>
+
+      <!-- לבדיקה -->
+      <div class="tab-panel" data-panel="review" hidden>
+        <section class="card">
+          <h2>תנועות שצריך לסווג או לאשר</h2>
+          <p class="hint">מכל החודשים. העברות Bit, העברות בנקאיות ומשיכות מזומן מופיעות כאן כי אי אפשר לדעת לבד על מה הן. בחרו קטגוריה, והתנועה תצא מהרשימה.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>תאריך</th><th>בית עסק / תיאור</th><th class="num">סכום</th><th>קטגוריה</th><th></th></tr></thead>
+              <tbody id="review-body"></tbody>
+            </table>
+          </div>
+          <p id="review-empty" class="empty" hidden>✓ אין מה לבדוק. הכול מסווג.</p>
+        </section>
+      </div>
+
+      <section class="danger-zone">
+        <button id="clear-all" type="button">מחיקת כל התנועות מהמכשיר הזה</button>
+      </section>
+    </div>
+  </main>
+
+  <script src="lib/pdf.worker.min.js?v=16"></script>
+  <script src="lib/pdf.min.js?v=16"></script>
+  <script src="settings.js?v=16"></script>
+  <script src="js/core.js?v=16"></script>
+  <script src="js/settings-store.js?v=16"></script>
+  <script src="js/classify.js?v=16"></script>
+  <script src="js/loaders.js?v=16"></script>
+  <script src="js/parsers/leumi-card-html.js?v=16"></script>
+  <script src="js/parsers/isracard-pdf.js?v=16"></script>
+  <script src="js/parsers/leumi-bank-pdf.js?v=16"></script>
+  <script src="js/importer.js?v=16"></script>
+  <script src="js/storage.js?v=16"></script>
+  <script src="js/vault.js?v=16"></script>
+  <script src="js/drive.js?v=16"></script>
+  <script src="js/app.js?v=16"></script>
+</body>
+</html>
