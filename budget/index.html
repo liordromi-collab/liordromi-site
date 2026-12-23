@@ -132,6 +132,8 @@ details.faq p{margin:0 0 20px;color:#5E5D59;font-size:17px;line-height:1.7}
 .plus{flex:none;width:34px;height:34px;border-radius:99px;background:#F3D3C2;display:grid;place-items:center;font-size:22px;font-weight:700}
 @media (max-width:900px){.hp{padding-top:74px !important}}
 .ln{opacity:0;transform:translateY(-24px) scale(.95);transition:opacity .5s,transform .5s cubic-bezier(.2,.8,.2,1)}.ln.in{opacity:1;transform:none}
+.top{position:relative;padding:22px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:12px;text-decoration:none}.menu{display:flex;gap:6px;flex-wrap:wrap}.menu a{text-decoration:none;font-weight:700;font-size:15px;padding:10px 14px;border-radius:999px;color:inherit}.menu a:hover{background:rgba(250,249,245,.3)}@media(max-width:760px){.menu{order:3;width:100%;justify-content:space-between}.menu a{padding:8px 10px;font-size:14px}}
+.after{background:#FFFFFF;border-radius:22px;padding:22px 24px;text-align:start;max-width:520px;width:100%;box-shadow:0 14px 30px rgba(181,83,58,.18);box-sizing:border-box}.after h3{margin:0 0 10px;font-size:20px}.after ol{margin:0;padding-inline-start:22px;display:flex;flex-direction:column;gap:8px;font-size:16px;line-height:1.55}.after p{margin:12px 0 0;font-size:15px;line-height:1.55;color:#5E5D59}.after a{color:#B5533A;font-weight:700}
 </style>
 </head>
 <body>
@@ -142,9 +144,10 @@ details.faq p{margin:0 0 20px;color:#5E5D59;font-size:17px;line-height:1.7}
 <span class="blob" aria-hidden="true" style="width:520px;height:520px;top:-160px;right:-120px;background:#FFE3D3;opacity:.55"></span>
 <span class="blob" aria-hidden="true" style="width:460px;height:460px;bottom:-200px;left:10%;background:#B5533A;opacity:.5;animation-delay:-6s"></span>
 <div class="dots-bg" aria-hidden="true"></div>
-<header class="w" style="position:relative;padding:22px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px">
-<a href="../" aria-label="ליאור דרומי, לאתר" style="display:flex;align-items:center;gap:12px;text-decoration:none"><span class="ring" style="width:40px;height:40px;box-sizing:border-box"><img src="../assets/lp/lior-b.jpg" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center 20%;box-sizing:border-box"></span><span style="display:flex;flex-direction:column;line-height:1.2"><span style="font-size:19px;font-weight:700">ליאור דרומי</span><span class="mono" style="font-size:12px;color:rgba(20,20,19,.75)">@lior.dromi</span></span></a>
-<a class="btn-l" href="#ready" style="white-space:nowrap">להורדה חינם</a>
+<header class="w top">
+<a class="brand" href="../" aria-label="ליאור דרומי, לאתר"><span class="ring" style="width:40px;height:40px;box-sizing:border-box"><img src="../assets/lp/lior-b.jpg" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center 20%;box-sizing:border-box"></span><span style="display:flex;flex-direction:column;line-height:1.2"><span style="font-size:19px;font-weight:700">ליאור דרומי</span><span class="mono" style="font-size:12px;color:rgba(20,20,19,.75)">@lior.dromi</span></span></a>
+<nav class="menu" aria-label="תפריט"><a href="../#guides">המדריכים</a><a href="../free/">בחינם</a><a href="../consult/">פגישת ייעוץ</a><a href="../#about">עליי</a></nav>
+<a class="btn-l top-dl" href="#ready" style="white-space:nowrap">להורדה חינם</a>
 </header>
 <div class="w" style="position:relative;padding:24px 24px 50px;display:flex;flex-wrap:wrap;gap:40px;align-items:center">
 <div style="flex:1 1 480px;min-width:0;display:flex;flex-direction:column;gap:24px">
@@ -353,6 +356,7 @@ details.faq p{margin:0 0 20px;color:#5E5D59;font-size:17px;line-height:1.7}
 <p style="margin:0;font-size:19px;line-height:1.7;color:rgba(20,20,19,.85)">מה צריך לפני שמתחילים? אפשר לסמן מה כבר יש.</p>
 <p id="ready-msg" aria-live="polite"></p>
 <a class="cta" id="dl" href="budget-kit.zip" download>להורדת הערכה</a>
+<div class="after"><h3>אחרי ההורדה</h3><ol><li>לחיצה ימנית על הזיפ ובוחרים <b>"חלץ הכול"</b>.</li><li>פותחים את <b>אפליקציית Claude למחשב</b> ועוברים ללשונית <b>Code</b>. זה Claude Code, והוא כלול רק במנוי Claude בתשלום (Pro ומעלה).</li><li>בוחרים את התיקייה <b>budget-kit</b> שחילצתם, כדי ש-Claude יעבוד בתוכה.</li><li>כותבים <b>תתחיל</b>, ו-Claude מוביל אתכם משם בשאלות קצרות.</li></ol><p>כל הפירוט, צעד אחרי צעד, נמצא גם בקובץ "התחילו-כאן" שבתוך הזיפ. <a href="#how">לכל השלבים</a></p></div>
 <span style="font-size:16px;font-weight:700">רוצים לקבל עדכונים ושיפורים לערכה?</span>
 <div data-signup data-action="https://1e0ae76a.sibforms.com/serve/MUIFAE7G4DwUOtDXKQurZaHrRAHhFCk_JFFaALLxOySsxfoD0eDmSbbgHycARHiOTfm3XudFo6Qt-cAgLN5SRFrvLX1IVYcscGHHNG8-PTAAvm9ZkLfq10PoB_e9UuGp1PkcTui5dIy1ftlO1YZnFXohnsAfVhtLpriZQLPaRERV6elQKPqhe2OwWcfQBf8NxKsFJQMzoriUnVCVEQ==" data-button="עדכנו אותי" data-done="נרשמת! אשלח לך מייל כשיש עדכון לערכה." style="width:100%"></div>
 </div>
@@ -455,7 +459,7 @@ const icons = {
 };
 const steps = [
   { t: 'מורידים ומחלצים', ic: 'zip', body: `<ol><li>מורידים את הקובץ budget-kit.zip.</li><li>לחיצה ימנית על הזיפ ובוחרים <b>"חלץ הכול"</b>.</li><li>מעבירים את התיקייה שנוצרה למקום קבוע, למשל "המסמכים שלי".</li></ol><p class="tip">חשוב לחלץ. כשפותחים קובץ ישר מתוך הזיפ, האפליקציה נטענת רק חלקית.</p>` },
-  { t: 'מחברים ל-Claude', ic: 'connect', body: `<ol><li>פותחים את אפליקציית Claude למחשב, בלשונית <b>Code</b>.</li><li>בוחרים את התיקייה budget-kit.</li><li>כותבים: <b>תתחיל</b></li></ol><p class="small">צריך מנוי Claude בתשלום שכולל את Claude Code.</p>` },
+  { t: 'מחברים ל-Claude Code', ic: 'connect', body: `<p>את ההתאמה עושה <b>Claude Code</b>: Claude שעובד ישר על תיקייה במחשב שלכם, קורא את הקבצים בה ומשנה אותם. הוא נמצא בתוך אפליקציית Claude למחשב, ו<b>כלול רק במנוי Claude בתשלום</b> (Pro ומעלה). בגרסה החינמית אין אותו.</p><ol><li>מורידים את אפליקציית Claude למחשב מ-claude.com/download ומתחברים.</li><li>עוברים ללשונית <b>Code</b> שלמעלה.</li><li>בוחרים תיקיית עבודה: מסמנים את התיקייה <b>budget-kit</b> שחילצתם. מעכשיו Claude עובד רק בתוך התיקייה הזו.</li><li>כותבים: <b>תתחיל</b></li></ol><p class="tip">כש-Claude מבקש אישור ליצור או לשנות קובץ בתיקייה, זה חלק רגיל מהעבודה. הוא מסביר כל צעד בעברית פשוטה.</p>` },
   { t: 'עונים על שאלות', ic: 'talk', body: `<p>Claude שואל בסבבים קצרים על בני הבית, הבנק והכרטיסים, הקטגוריות והיעדים, ואיך המסך הראשי ייראה.</p><p>בסוף הוא מכין קובץ הגדרות אחד, בודק את האפליקציה על הקבצים האמיתיים ומראה את המספרים.</p><p class="tip">כדאי להכין מראש קובץ פירוט של חודש אחד מכל בנק וחברת אשראי.</p>` },
   { t: 'מחברים את Google Drive', ic: 'drive', body: `<p>האפליקציה שומרת גיבוי של התנועות בתיקייה שלכם ב-Google Drive, <b>מוצפן בסיסמה</b> שרק אתם יודעים.</p><ol><li>Claude מלווה אתכם בהגדרה חד-פעמית בחשבון הגוגל, מסך אחרי מסך. בערך 10 דקות, בחינם.</li><li>מתחברים מתוך האפליקציה ובוחרים סיסמה לאפליקציה (לא של הבנק ולא של גוגל). <b>בכל מכשיר חדש, אחרי ההתחברות לגוגל, מקלידים את הסיסמה הזו.</b></li><li><b>מצרפים את בן או בת הבית בקישור בוואטסאפ</b>, ישר מהאפליקציה. הם לוחצים "התחברות" עם חשבון הגוגל שלהם ומקלידים את אותה סיסמה, שאומרים להם פנים אל פנים.</li></ol><p class="tip">שוכחים את הסיסמה? אי אפשר לשחזר את הגיבוי. זה המחיר של פרטיות אמיתית, ואת הקבצים מהבנק תמיד אפשר להעלות מחדש.</p>` },
   { t: 'פעם בחודש', ic: 'monthly', body: `<ol><li>מורידים את הקבצים מהבנק ומחברות האשראי.</li><li>לוחצים "העלאת קבצים", או גוררים אותם לחלון.</li><li>מסווגים את מה שבלשונית "לבדיקה". האפליקציה זוכרת לפעם הבאה.</li><li>יושבים ביחד מול הסיכום החודשי.</li></ol>` },
