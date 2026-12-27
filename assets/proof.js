@@ -20,7 +20,7 @@ const PROOF = [
 .pf-nav button:hover{background:#D97757}`;
   const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
   document.querySelectorAll('[data-proof]').forEach(el => {
-    const row = document.createElement('div'); row.className = 'pf-row'; row.tabIndex = 0;
+    const row = document.createElement('div'); row.className = 'pf-row'; row.tabIndex = 0; row.setAttribute('role', 'region');
     row.setAttribute('aria-label', 'הודעות מלקוחות, אפשר להחליק');
     PROOF.forEach(p => {
       const f = document.createElement('figure'); f.className = 'pf-shot';
@@ -29,7 +29,7 @@ const PROOF = [
       f.appendChild(img); row.appendChild(f);
     });
     const nav = document.createElement('div'); nav.className = 'pf-nav';
-    const step = d => row.scrollBy({ left: d * (row.firstElementChild.offsetWidth + 18), behavior: 'smooth' });
+    const step = d => row.scrollBy({ left: d * (row.firstElementChild.offsetWidth + 18), behavior: document.documentElement.classList.contains('a11y-still') ? 'auto' : 'smooth' });
     // בדף מימין לשמאל, "הבאה" זזה שמאלה
     [['→', 'הקודמת', 1], ['←', 'הבאה', -1]].forEach(([s, l, d]) => {
       const b = document.createElement('button'); b.type = 'button'; b.textContent = s; b.setAttribute('aria-label', 'להודעה ' + l);

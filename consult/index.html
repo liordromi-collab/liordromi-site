@@ -5,6 +5,7 @@
 <title>פגישת ייעוץ Claude · ליאור דרומי</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="../assets/dc-runtime.js"></script>
+<script src="../assets/a11y.js"></script>
 </head>
 <body>
 <x-dc>
@@ -49,6 +50,7 @@ details[open] .plus{transform:rotate(45deg)}
 </helmet>
 <div style="font-family:'IBM Plex Sans Hebrew',system-ui,sans-serif;color:#141413;background:#FAF9F5;direction:rtl;overflow:hidden">
 
+<main id="content">
 <!-- פתיחה -->
 <section style="position:relative;padding:72px 24px 96px;overflow:hidden">
 <div class="blob" style="width:520px;height:520px;background:#F3D3C2;top:-160px;left:-120px;opacity:.9"></div>
@@ -108,7 +110,7 @@ details[open] .plus{transform:rotate(45deg)}
 <div style="text-align:center"><h2 style="margin:0 0 8px;font-size:clamp(28px,3vw,40px);font-weight:700">איפה את עכשיו?</h2><p style="margin:0;font-size:18px;color:#5E5D59">כל פגישה נבנית לפי השלב שלך. בחרי:</p></div>
 <div style="display:flex;flex-wrap:wrap;gap:14px;justify-content:center">
 <sc-for list="{{tabs}}" as="t" hint-placeholder-count="3">
-<button type="button" onClick="{{t.pick}}" style="{{t.st}}">{{t.label}}</button>
+<button type="button" onClick="{{t.pick}}" aria-pressed="{{t.on}}" style="{{t.st}}">{{t.label}}</button>
 </sc-for>
 </div>
 <div style="position:relative;border-radius:28px;padding:3px" class="glow">
@@ -242,6 +244,7 @@ details[open] .plus{transform:rotate(45deg)}
 </div>
 </section>
 
+</main>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":6400}}'>
@@ -256,7 +259,7 @@ class Component extends DCLogic {
     const p = this.state.path;
     const base = 'min-height:52px;padding:0 24px;border-radius:999px;font-family:inherit;font-size:17px;font-weight:700;cursor:pointer;transition:all .25s;';
     return {
-      tabs: paths.map((x, i) => ({ label: x.label, pick: () => this.setState({ path: i }), st: base + (i === p ? 'background:#D97757;color:#141413;border:2px solid #D97757;box-shadow:0 10px 24px rgba(181,83,58,.3)' : 'background:#FFFFFF;color:#141413;border:2px solid #E8E6DC') })),
+      tabs: paths.map((x, i) => ({ label: x.label, on: i === p ? 'true' : 'false', pick: () => this.setState({ path: i }), st: base + (i === p ? 'background:#D97757;color:#141413;border:2px solid #D97757;box-shadow:0 10px 24px rgba(181,83,58,.3)' : 'background:#FFFFFF;color:#141413;border:2px solid #E8E6DC') })),
       cur: paths[p],
       faq: [
         { q: 'צריך מנוי Claude Pro?', a: 'כן. הפגישה עובדת עם Claude Pro, מנוי בתשלום.' },
