@@ -8,7 +8,7 @@ body{background:#FAF9F5;color:#141413;font-family:"IBM Plex Sans Hebrew",system-
 .sub{margin:0 auto;max-width:640px;text-align:center;font-size:19px;line-height:1.7;color:#5E5D59}
 .chip{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;background:rgba(250,249,245,.3);border:1px solid rgba(20,20,19,.18);padding:8px 16px;border-radius:999px;font-size:15px;font-weight:500}
 .chip i{width:8px;height:8px;border-radius:99px;background:#24804E;box-shadow:0 0 0 4px rgba(36,128,78,.2)}
-.kick{display:inline-block;font-size:15px;font-weight:700;color:#B5533A;background:#F3D3C2;padding:6px 14px;border-radius:999px}
+.kick{display:inline-block;font-size:15px;font-weight:700;color:#8A3A25;background:#F3D3C2;padding:6px 14px;border-radius:999px}
 .btn-l{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:1.5px solid rgba(20,20,19,.35);background:rgba(250,249,245,.18);font-weight:700;font-size:15px;text-decoration:none;color:#141413;white-space:nowrap}
 .btn-l:hover{background:rgba(250,249,245,.4)}
 /* תפריט */

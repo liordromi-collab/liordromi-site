@@ -11,7 +11,7 @@
 .su button{flex:0 0 auto;min-height:56px;padding:0 28px;border:0;border-radius:999px;background:#141413;color:#FAF9F5;font:700 17px "IBM Plex Sans Hebrew",sans-serif;cursor:pointer;transition:transform .2s}
 .su button:hover{transform:translateY(-2px)}
 .su button[disabled]{opacity:.6;cursor:default;transform:none}
-.su-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.su-hp{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);opacity:0;white-space:nowrap}
 .su-msg{min-height:24px;margin:0;font-size:16px;font-weight:700}
 .su-msg.ok{color:#1B5E3A}.su-msg.err{color:#7A1E16}
 .su-note{margin:0;font-size:14px;color:rgba(20,20,19,.7)}
@@ -23,11 +23,11 @@
     box.innerHTML = `<form class="su" novalidate>
       <div class="su-row">
         <label for="${id}" class="su-hp">כתובת המייל שלך</label>
-        <input type="email" id="${id}" name="EMAIL" autocomplete="email" placeholder="המייל שלך" required>
+        <input type="email" id="${id}" name="EMAIL" autocomplete="email" placeholder="המייל שלך" aria-describedby="${id}-msg" required>
         <input type="text" name="email_address_check" value="" class="su-hp" tabindex="-1" aria-hidden="true">
         <button type="submit">${box.dataset.button || 'עדכנו אותי'}</button>
       </div>
-      <p class="su-msg" role="status" aria-live="polite"></p>
+      <p class="su-msg" id="${id}-msg" role="status" aria-live="polite"></p>
       <p class="su-note">רק מייל כשיש משהו חדש. אפשר להסיר את עצמך בכל רגע.</p>
     </form>`;
     const f = box.querySelector('form'), msg = f.querySelector('.su-msg'), btn = f.querySelector('button'), em = f.querySelector('input[type=email]');

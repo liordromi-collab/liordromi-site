@@ -35,7 +35,7 @@ button,select{font:inherit;cursor:pointer;color:inherit}
 .sub{margin:0 auto;max-width:640px;text-align:center;font-size:19px;line-height:1.7;color:#5E5D59}
 .chip{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;background:rgba(250,249,245,.3);border:1px solid rgba(20,20,19,.18);padding:8px 16px;border-radius:999px;font-size:15px;font-weight:500}
 .chip i{width:8px;height:8px;border-radius:99px;background:#24804E;box-shadow:0 0 0 4px rgba(36,128,78,.2)}
-.kick{display:inline-block;font-size:15px;font-weight:700;letter-spacing:.02em;color:#B5533A;background:#F3D3C2;padding:6px 14px;border-radius:999px}
+.kick{display:inline-block;font-size:15px;font-weight:700;letter-spacing:.02em;color:#8A3A25;background:#F3D3C2;padding:6px 14px;border-radius:999px}
 /* האפליקציה */
 .app{background:#FFFFFF;border-radius:28px;overflow:hidden;box-shadow:0 50px 110px rgba(80,25,10,.45);width:100%;max-width:560px}
 .app-top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 18px 6px;flex-wrap:wrap}
@@ -135,21 +135,23 @@ details.faq p{margin:0 0 20px;color:#5E5D59;font-size:17px;line-height:1.7}
 .top{position:relative;padding:22px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:12px;text-decoration:none}.menu{display:flex;gap:6px;flex-wrap:wrap}.menu a{text-decoration:none;font-weight:700;font-size:15px;padding:10px 14px;border-radius:999px;color:inherit}.menu a:hover{background:rgba(250,249,245,.3)}@media(max-width:760px){.menu{order:3;width:100%;justify-content:space-between}.menu a{padding:8px 10px;font-size:14px}}
 .after{background:#FFFFFF;border-radius:22px;padding:22px 24px;text-align:start;max-width:520px;width:100%;box-shadow:0 14px 30px rgba(181,83,58,.18);box-sizing:border-box}.after h3{margin:0 0 10px;font-size:20px}.after ol{margin:0;padding-inline-start:22px;display:flex;flex-direction:column;gap:8px;font-size:16px;line-height:1.55}.after p{margin:12px 0 0;font-size:15px;line-height:1.55;color:#5E5D59}.after a{color:#B5533A;font-weight:700}
 </style>
+<script src="../assets/a11y.js"></script>
 </head>
 <body>
 <div class="prog" aria-hidden="true"></div>
 
+<main>
 <!-- פתיחה -->
 <section class="deep" id="top">
 <span class="blob" aria-hidden="true" style="width:520px;height:520px;top:-160px;right:-120px;background:#FFE3D3;opacity:.55"></span>
 <span class="blob" aria-hidden="true" style="width:460px;height:460px;bottom:-200px;left:10%;background:#B5533A;opacity:.5;animation-delay:-6s"></span>
 <div class="dots-bg" aria-hidden="true"></div>
 <header class="w top">
-<a class="brand" href="../" aria-label="ליאור דרומי, לאתר"><span class="ring" style="width:40px;height:40px;box-sizing:border-box"><img src="../assets/lp/lior-b.jpg" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center 20%;box-sizing:border-box"></span><span style="display:flex;flex-direction:column;line-height:1.2"><span style="font-size:19px;font-weight:700">ליאור דרומי</span><span class="mono" style="font-size:12px;color:rgba(20,20,19,.75)">@lior.dromi</span></span></a>
+<a class="brand" href="../"><span class="ring" style="width:40px;height:40px;box-sizing:border-box"><img src="../assets/lp/lior-b.jpg" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center 20%;box-sizing:border-box"></span><span style="display:flex;flex-direction:column;line-height:1.2"><span style="font-size:19px;font-weight:700">ליאור דרומי</span><span class="mono" style="font-size:12px;color:rgba(20,20,19,.75)">@lior.dromi</span></span></a>
 <nav class="menu" aria-label="תפריט"><a href="../#guides">המדריכים</a><a href="../free/">בחינם</a><a href="../consult/">פגישת ייעוץ</a><a href="../#about">עליי</a></nav>
 <a class="btn-l top-dl" href="#ready" style="white-space:nowrap">להורדה חינם</a>
 </header>
-<div class="w" style="position:relative;padding:24px 24px 50px;display:flex;flex-wrap:wrap;gap:40px;align-items:center">
+<div id="content" class="w" style="position:relative;padding:24px 24px 50px;display:flex;flex-wrap:wrap;gap:40px;align-items:center">
 <div style="flex:1 1 480px;min-width:0;display:flex;flex-direction:column;gap:24px">
 <span class="chip in"><i></i>ערכת התחלה חינמית · אפליקציית תקציב לבית</span>
 <h1 style="margin:0;font-size:clamp(40px,6.4vw,88px);line-height:1.05;font-weight:700;letter-spacing:-.01em"><span class="wr"><span><span class="shine">לאן הלך</span></span></span><br><span class="wr"><span style="animation-delay:.15s"><span class="shine">הכסף החודש?</span></span></span></h1>
@@ -160,7 +162,7 @@ details.faq p{margin:0 0 20px;color:#5E5D59;font-size:17px;line-height:1.7}
 </div>
 </div>
 <div class="in hp" style="flex:1 1 480px;min-width:0;position:relative;display:flex;flex-direction:column;align-items:center;gap:12px;padding-top:52px;animation-delay:.25s">
-<div class="app" aria-label="הדגמה של האפליקציה">
+<div class="app" role="group" aria-label="הדגמה של האפליקציה">
 <div class="app-top">
 <div><b><img src="../assets/img/budget-icon.svg" alt="">התקציב של משפחת לוי</b><small>הכול נשאר במכשיר ובדרייב שלכם</small></div>
 <span class="pill">＋ העלאת קבצים</span>
@@ -175,12 +177,12 @@ details.faq p{margin:0 0 20px;color:#5E5D59;font-size:17px;line-height:1.7}
 <div class="kpi"><span>נכנס</span><b class="num" id="k-in"></b></div>
 <div class="kpi"><span>יצא</span><b class="num" id="k-out"></b></div>
 </div>
-<div class="tabs" role="tablist">
-<button type="button" role="tab" data-t="sum" aria-selected="true">סיכום חודשי</button>
-<button type="button" role="tab" data-t="cat" aria-selected="false">לפי קטגוריה</button>
-<button type="button" role="tab" data-t="rev" aria-selected="false">לבדיקה <span id="rev-count"></span></button>
+<div class="tabs" role="tablist" aria-label="תצוגות באפליקציה">
+<button type="button" role="tab" aria-controls="pane" data-t="sum" aria-selected="true">סיכום חודשי</button>
+<button type="button" role="tab" aria-controls="pane" data-t="cat" aria-selected="false">לפי קטגוריה</button>
+<button type="button" role="tab" aria-controls="pane" data-t="rev" aria-selected="false">לבדיקה <span id="rev-count"></span></button>
 </div>
-<div class="pane" id="pane"></div>
+<div class="pane" id="pane" role="tabpanel" aria-label="תוכן הלשונית"></div>
 </div>
 <span style="font-size:14px;color:rgba(20,20,19,.8)">הדגמה עם נתונים בדויים. אפשר ללחוץ על החצים ועל הלשוניות.</span>
 <div class="pop popn popc" aria-hidden="true" style=""><span class="ic" style="background:#F3D3C2">↑</span>3 קבצים נקראו מהבנק</div>
@@ -263,8 +265,8 @@ details.faq p{margin:0 0 20px;color:#5E5D59;font-size:17px;line-height:1.7}
 <section style="background:#FAF9F5;padding:110px 24px" id="how">
 <div style="max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:30px">
 <div class="rv" style="display:flex;flex-direction:column;gap:14px;align-items:center"><span class="kick">בערך שעה, פעם אחת</span><h2 class="h2">מה יהיה לכם אחרי הערכה</h2><p class="sub">חמישה צעדים, ואחר כך רק להעלות קבצים פעם בחודש.</p></div>
-<div class="steps" role="tablist" id="steps"></div>
-<div class="stage" id="stage"></div>
+<div class="steps" role="tablist" aria-label="חמישה צעדים" id="steps"></div>
+<div class="stage" id="stage" role="tabpanel" aria-label="פירוט הצעד"></div>
 <div class="feat" id="feat" style="margin-top:30px"></div>
 </div>
 </section>
@@ -282,9 +284,9 @@ details.faq p{margin:0 0 20px;color:#5E5D59;font-size:17px;line-height:1.7}
 <button class="btn-l" type="button" id="chat-reset" style="align-self:flex-start">להתחיל את ההדגמה מחדש</button>
 </div>
 <div style="flex:1 1 460px;min-width:0">
-<div class="chat" aria-label="הדגמה של שיחה עם Claude">
+<div class="chat" role="group" aria-label="הדגמה של שיחה עם Claude">
 <div class="chat-head"><i></i>Claude Code · budget-kit<small>הדגמה</small></div>
-<div class="msgs" id="msgs" aria-live="polite"></div>
+<div class="msgs" id="msgs" tabindex="0" role="log" aria-label="השיחה" aria-live="polite"></div>
 <div class="opts" id="opts"></div>
 </div>
 </div>
@@ -372,10 +374,12 @@ details.faq p{margin:0 0 20px;color:#5E5D59;font-size:17px;line-height:1.7}
 </div>
 </section>
 
+</main>
+
 <footer style="background:#141413;color:#FAF9F5;padding:34px 24px">
 <div class="w" style="display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap;align-items:center;font-size:15px">
 <span>התקציב של הבית · ערכת התחלה חינמית, בלי שירות או חברה מאחוריה ובלי איסוף מידע.</span>
-<span><a href="../" style="font-weight:700;color:#F3D3C2">לאתר של ליאור דרומי</a> · <a href="#top">חזרה למעלה</a></span>
+<span><a href="../" style="font-weight:700;color:#F3D3C2">לאתר של ליאור דרומי</a> · <a href="../accessibility/">הצהרת נגישות</a> · <a href="#top">חזרה למעלה</a></span>
 </div>
 </footer>
 <script>
@@ -420,7 +424,7 @@ function drawApp() {
   $('#m-prev').disabled = mi === 0; $('#m-next').disabled = mi === months.length - 1;
   const open = review.filter(r => !r.c).length;
   $('#rev-count').textContent = open ? '(' + open + ')' : '';
-  document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.t === tab));
+  document.querySelectorAll('.tabs button').forEach(b => { b.setAttribute('aria-selected', b.dataset.t === tab); b.tabIndex = b.dataset.t === tab ? 0 : -1; });
   const pane = $('#pane');
   if (tab === 'sum') {
     pane.innerHTML = Object.keys(targets).map(k => {
@@ -434,17 +438,18 @@ function drawApp() {
       <p class="small" style="margin-top:32px">הקו המקווקו הוא היעד החודשי: ${ils(targets[cat])}</p>`;
   } else {
     const opts = ['', ...Object.keys(targets)];
-    pane.innerHTML = `<p class="small">תנועות שהאפליקציה לא הכירה. בוחרים קטגוריה, והיא זוכרת לפעם הבאה.</p><div class="rev">${review.map((r, i) => `<div><span>${r.d} · ${r.m} · <b class="num">${ils(r.a)}</b></span><select data-i="${i}" aria-label="קטגוריה">${opts.map(o => `<option ${o === r.c ? 'selected' : ''} value="${o}">${o || 'בחירת קטגוריה'}</option>`).join('')}</select></div>`).join('')}</div><p class="small" id="rev-msg" aria-live="polite" style="margin-top:10px"></p>`;
+    pane.innerHTML = `<p class="small">תנועות שהאפליקציה לא הכירה. בוחרים קטגוריה, והיא זוכרת לפעם הבאה.</p><div class="rev">${review.map((r, i) => `<div><span>${r.d} · ${r.m} · <b class="num">${ils(r.a)}</b></span><select data-i="${i}" aria-label="קטגוריה עבור ${r.m}">${opts.map(o => `<option ${o === r.c ? 'selected' : ''} value="${o}">${o || 'בחירת קטגוריה'}</option>`).join('')}</select></div>`).join('')}</div><p class="small" id="rev-msg" aria-live="polite" style="margin-top:10px"></p>`;
   }
 }
 $('#m-prev').addEventListener('click', () => { if (mi > 0) { mi--; drawApp(); } });
 $('#m-next').addEventListener('click', () => { if (mi < months.length - 1) { mi++; drawApp(); } });
 document.querySelector('.tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { tab = b.dataset.t; drawApp(); } });
-$('#pane').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (b) { cat = b.dataset.c; drawApp(); } });
+$('#pane').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (b) { cat = b.dataset.c; drawApp(); $(`#pane [data-c="${cat}"]`).focus(); } });
 $('#pane').addEventListener('change', e => {
   const s = e.target.closest('select'); if (!s) return;
   const r = review[+s.dataset.i]; r.c = s.value;
   drawApp();
+  $(`#pane [data-i="${s.dataset.i}"]`).focus();
   if (r.c) $('#rev-msg').textContent = `✓ נשמר. "${r.m}" יסווג מעכשיו כ"${r.c}".`;
 });
 
@@ -466,10 +471,20 @@ const steps = [
 ];
 let si = 0;
 function drawSteps() {
-  $('#steps').innerHTML = steps.map((s, i) => `<button type="button" role="tab" data-s="${i}" aria-selected="${i === si}"><b>${i + 1}</b><span>${s.t}</span></button>`).join('');
+  $('#steps').innerHTML = steps.map((s, i) => `<button type="button" role="tab" aria-controls="stage" data-s="${i}" aria-selected="${i === si}" tabindex="${i === si ? 0 : -1}"><b>${i + 1}</b><span>${s.t}</span></button>`).join('');
   $('#stage').innerHTML = `<div><h3 style="font-weight:700;margin-bottom:12px">${steps[si].t}</h3>${steps[si].body}</div><div class="ill" aria-hidden="true">${icons[steps[si].ic]}</div>`;
 }
-$('#steps').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { si = +b.dataset.s; drawSteps(); } });
+$('#steps').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { si = +b.dataset.s; drawSteps(); $(`#steps [data-s="${si}"]`).focus({ preventScroll: true }); } });
+
+// חצים במקלדת עוברים בין הלשוניות (בעברית, חץ שמאלה הוא הבאה)
+document.querySelectorAll('[role=tablist]').forEach(list => list.addEventListener('keydown', e => {
+  const tabs = [...list.querySelectorAll('[role=tab]')], i = tabs.indexOf(e.target.closest('[role=tab]'));
+  const to = { ArrowLeft: i + 1, ArrowRight: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+  if (i < 0 || to === undefined) return;
+  e.preventDefault();
+  const next = tabs[(to + tabs.length) % tabs.length];
+  next.click(); if (next.isConnected) next.focus();
+}));
 
 const script = [
   { c: 'שלום! אשאל כמה שאלות על הבית, ואז אכין את האפליקציה. זה לוקח בערך שעה, וכל מה שנאמר כאן נשאר בתיקייה הזו במחשב.\n\nנתחיל: מי מנהל את הכסף בבית?', o: ['אני ובן או בת הזוג', 'רק אני'] },
@@ -500,6 +515,7 @@ function startChat() { ci = 0; log = [{ w: 'u', t: 'תתחיל' }]; drawChat(); 
 $('#opts').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   log.push({ w: 'u', t: b.textContent }); ci++; drawChat();
+  $('#msgs').focus({ preventScroll: true });
   if (script[ci]) claudeSays();
 });
 $('#chat-reset').addEventListener('click', startChat);
@@ -563,7 +579,7 @@ hot?.snapshot?.(() => ({ mi, tab, cat, si, rev: review.map(r => r.c), checks: ne
 hot?.ready ? hot.ready(start) : start(hot?.data ?? {});
 }
 </script>
-<script src="../assets/proof.js"></script>
-<script src="../assets/signup.js?v=3"></script>
+<script src="../assets/proof.js?v=2"></script>
+<script src="../assets/signup.js?v=4"></script>
 </body>
 </html>
